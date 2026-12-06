@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alemão | Consultor de Vendas - Rio Pardo Veículos</title>
+  <meta name="description" content="Cartão Digital Oficial de Alemão - Rio Pardo Veículos. Compra, Venda, Troca e Financiamento em Santa Cruz do Rio Pardo - SP." />
+  <meta property="og:title" content="Alemão | Rio Pardo Veículos" />
+  <meta property="og:description" content="Fale direto comigo no WhatsApp, veja nosso estoque atualizado ou simule seu financiamento." />
+  <meta property="og:image" content="img/alemao.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body { -webkit-user-select: none; user-select: none; }
+    img { -webkit-user-drag: none; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen flex items-center justify-center p-4">
+
+  <main class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl relative">
+    <!-- Topo / Capa Automotiva -->
+    <div class="h-32 bg-gradient-to-br from-red-700 via-red-900 to-zinc-950 relative flex items-start justify-between p-4">
+      <div class="flex items-center gap-2 bg-zinc-950/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+        <i class="fa-solid fa-car-side text-red-400 text-xs"></i>
+        <span class="text-[11px] font-black tracking-wide text-white">RIO PARDO VEÍCULOS</span>
+      </div>
+      <button onclick="document.getElementById('modal-qr').classList.remove('hidden')" class="bg-zinc-950/60 hover:bg-zinc-900 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/10 flex items-center gap-1.5 transition cursor-pointer" title="Mostrar QR Code">
+        <i class="fa-solid fa-qrcode text-red-400"></i> QR Code
+      </button>
+    </div>
+
+    <!-- Foto de Perfil e Identificação -->
+    <div class="px-6 pb-7 -mt-14 text-center">
+      <div class="relative inline-block">
+        <img src="img/alemao.jpg" alt="Alemão - Rio Pardo Veículos" onerror="this.src='https://ui-avatars.com/api/?name=Alem%C3%A3o&background=dc2626&color=fff&size=200'" class="w-28 h-28 rounded-full object-cover border-4 border-zinc-900 ring-2 ring-red-500 shadow-xl mx-auto bg-zinc-800" />
+        <span class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 border-2 border-zinc-900 rounded-full" title="Disponível no WhatsApp"></span>
+      </div>
+
+      <h1 class="text-2xl font-black text-white mt-3 tracking-tight">Alemão</h1>
+      <p class="text-xs font-bold uppercase tracking-widest text-red-400 mt-0.5">Consultor de Vendas • Rio Pardo Veículos</p>
+      <p class="text-xs text-zinc-400 mt-2">Compra • Venda • Troca • Financiamento Facilitado</p>
+
+      <!-- Botões Principais de Conversão -->
+      <div class="mt-6 space-y-3 text-left">
+        <a href="https://wa.me/5514996391881?text=Ol%C3%A1%20Alem%C3%A3o!%20Peguei%20seu%20cart%C3%A3o%20digital%20da%20Rio%20Pardo%20Ve%C3%ADculos%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="flex items-center justify-between w-full bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-2xl shadow-lg shadow-emerald-950/50 transition group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+            </div>
+            <div>
+              <strong class="block text-sm font-extrabold">Chamar no WhatsApp</strong>
+              <span class="text-xs text-emerald-100">(14) 99639-1881</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition"></i>
+        </a>
+
+        <a href="index.html#estoque" class="flex items-center justify-between w-full bg-red-600 hover:bg-red-500 text-white p-4 rounded-2xl shadow-lg shadow-red-950/40 transition group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+              <i class="fa-solid fa-car text-xl"></i>
+            </div>
+            <div>
+              <strong class="block text-sm font-extrabold">Ver Estoque da Loja</strong>
+              <span class="text-xs text-red-100">Confira todos os carros disponíveis</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-sm opacity-80 group-hover:translate-x-1 transition"></i>
+        </a>
+
+        <a href="index.html#simulador" class="flex items-center justify-between w-full bg-zinc-950 hover:bg-zinc-800/80 border border-zinc-800 text-white p-3.5 rounded-2xl transition group">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 text-red-400 flex items-center justify-center">
+              <i class="fa-solid fa-calculator text-lg"></i>
+            </div>
+            <div>
+              <strong class="block text-sm font-bold">Simular Financiamento</strong>
+              <span class="text-xs text-zinc-400">Calcule parcelas ou avalie seu usado</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-xs text-zinc-500 group-hover:text-white transition"></i>
+        </a>
+
+        <button onclick="baixarContatoVCF()" class="flex items-center justify-between w-full bg-zinc-950 hover:bg-zinc-800/80 border border-zinc-800 text-white p-3.5 rounded-2xl transition group cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 text-amber-400 flex items-center justify-center">
+              <i class="fa-solid fa-address-book text-lg"></i>
+            </div>
+            <div class="text-left">
+              <strong class="block text-sm font-bold">Salvar Contato na Agenda</strong>
+              <span class="text-xs text-zinc-400">Adicionar Alemão ao seu celular</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-download text-xs text-zinc-500 group-hover:text-white transition"></i>
+        </button>
+      </div>
+
+      <!-- Grade Rápida: Localização, Fixo, Instagram e Facebook -->
+      <div class="grid grid-cols-4 gap-2.5 mt-5">
+        <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Tiradentes+825+Santa+Cruz+do+Rio+Pardo+SP" target="_blank" rel="noopener" class="bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-location-dot text-red-500 text-lg"></i>
+          <span class="text-[11px] font-bold text-zinc-300">Mapa</span>
+        </a>
+        <a href="tel:1433721161" class="bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-phone text-emerald-400 text-lg"></i>
+          <span class="text-[11px] font-bold text-zinc-300">Fixo</span>
+        </a>
+        <a href="https://www.instagram.com/riopardoveiculo" target="_blank" rel="noopener" class="bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+          <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
+          <span class="text-[11px] font-bold text-zinc-300">Insta</span>
+        </a>
+        <a href="https://share.google/eHE2CM3NUza83hgOQ" target="_blank" rel="noopener" class="bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition">
+          <i class="fa-brands fa-facebook text-blue-500 text-lg"></i>
+          <span class="text-[11px] font-bold text-zinc-300">Face</span>
+        </a>
+      </div>
+
+      <!-- Endereço e Assinatura LTG -->
+      <div class="mt-6 pt-5 border-t border-zinc-800 text-center space-y-1.5">
+        <p class="text-xs text-zinc-300 font-medium">
+          <i class="fa-solid fa-location-dot text-red-500 mr-1"></i> Av. Tiradentes, 825 - Centro • Santa Cruz do Rio Pardo - SP
+        </p>
+        <p class="text-[11px] text-zinc-500">Seg a Sex: 08h às 18h | Sáb: 08h às 12h</p>
+        <p class="text-[11px] text-zinc-500 pt-2">
+          Cartão Digital & NFC por <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white font-bold">Legião Técnica Group</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal QR Code para Compartilhamento Presencial -->
+  <div id="modal-qr" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl">
+      <h2 class="text-lg font-black text-white">Cartão Digital • Alemão</h2>
+      <p class="text-xs text-zinc-400">Aponte a câmera do celular para abrir o cartão e o estoque da loja:</p>
+      <div class="bg-white p-3 rounded-2xl inline-block mx-auto">
+        <img id="qr-img" src="" alt="QR Code Cartão Digital Alemão" class="w-48 h-48" />
+      </div>
+      <button onclick="document.getElementById('modal-qr').classList.add('hidden')" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // Gera QR Code dinâmico apontando para a URL atual do cartão
+    document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(window.location.href)}`;
+
+    // Gera e baixa o arquivo vCard (.vcf) para salvar direto na agenda do celular
+    function baixarContatoVCF() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Veículos;Alemão - Rio Pardo;;;",
+        "FN:Alemão - Rio Pardo Veículos",
+        "ORG:Rio Pardo Veículos",
+        "TITLE:Consultor de Vendas",
+        "TEL;TYPE=CELL,VOICE:+5514996391881",
+        "TEL;TYPE=WORK,VOICE:+551433721161",
+        "EMAIL:riopardoveiculos2020@gmail.com",
+        "ADR;TYPE=WORK:;;Av. Tiradentes, 825 - Centro;Santa Cruz do Rio Pardo;SP;18900-000;Brasil",
+        "URL:" + window.location.origin,
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Alemao_Rio_Pardo_Veiculos.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Blindagem anti-cópia
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','i','j','c'].includes(e.key)) || (e.ctrlKey && ['u','U','s','S'].includes(e.key))) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
