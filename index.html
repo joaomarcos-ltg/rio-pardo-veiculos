@@ -23,7 +23,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-4">
         <span><i class="fa-solid fa-location-dot mr-1"></i> Av. Tiradentes, 825 - Centro, Santa Cruz do Rio Pardo - SP</span>
-        <span class="hidden md:inline"><i class="fa-regular fa-clock mr-1"></i> Seg a Sex: 08h às 18h | Sáb: 08h às 12h</span>
+        <span id="top-horario" class="hidden md:inline"><i class="fa-regular fa-clock mr-1"></i> Seg a Sex: 08h às 18h | Sáb: 08h às 12h</span>
       </div>
       <div class="flex items-center gap-4 font-semibold">
         <a href="tel:1433721161" class="hover:underline"><i class="fa-solid fa-phone mr-1"></i> (14) 3372-1161</a>
@@ -42,9 +42,18 @@
         </div>
         <div>
           <span class="block text-xl font-black tracking-tight text-white leading-none">RIO PARDO <span class="text-red-500">VEÍCULOS</span></span>
-          <span class="block text-[11px] uppercase tracking-widest text-zinc-400 mt-0.5">Sua história começa aqui</span>
+          <span id="brand-slogan" class="block text-[11px] uppercase tracking-widest text-zinc-400 mt-0.5">Sua história começa aqui</span>
         </div>
       </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-zinc-300">
+        <a id="nav-estoque" href="#estoque" class="hover:text-red-400 transition">Estoque</a>
+        <a id="nav-simulador" href="#simulador" class="hover:text-red-400 transition">Simular Financiamento</a>
+        <a id="nav-troca" href="#troca" class="hover:text-red-400 transition">Avalie seu Usado</a>
+        <a id="nav-sobre" href="#sobre" class="hover:text-red-400 transition">A Loja</a>
+        <a id="nav-localizacao" href="#localizacao" class="hover:text-red-400 transition">Como Chegar</a>
+        <a id="nav-cartao" href="alemao.html" class="text-red-400 hover:text-red-300 transition flex items-center gap-1.5"><i class="fa-solid fa-id-card"></i> Cartão Digital</a>
+      </nav>
 
       <div class="flex items-center gap-2.5">
         <!-- Seletor de Idiomas -->
@@ -59,26 +68,27 @@
           <span id="txt-btn-vendedor">Falar com Vendedor</span>
         </a>
       </div>
+    </div>
   </header>
 
   <!-- Hero Section -->
   <section class="relative overflow-hidden border-b border-zinc-800 bg-gradient-to-br from-zinc-950 via-zinc-900 to-red-950/30 py-14 lg:py-20">
     <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold px-3.5 py-1.5 rounded-full">
+        <div id="hero-badge" class="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold px-3.5 py-1.5 rounded-full">
           <i class="fa-solid fa-shield-check"></i> COMPRA • VENDA • TROCA • FINANCIAMENTO FACILITADO
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight">
+        <h1 id="hero-h1" class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight">
           O carro certo para você sair dirigindo <span class="text-red-500">hoje mesmo.</span>
         </h1>
-        <p class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+        <p id="hero-p" class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed">
           Tradição, procedência e negociação transparente em <strong>Santa Cruz do Rio Pardo</strong>. Veículos revisados, aceitamos seu usado na troca e aprovamos seu financiamento com agilidade.
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#estoque" class="bg-red-600 hover:bg-red-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-red-950/50 transition flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass"></i> <span id="hero-total-estoque">Ver Estoque Completo (16)</span>
           </a>
-          <a href="#simulador" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-6 py-3.5 rounded-xl border border-zinc-700 transition flex items-center gap-2">
+          <a id="hero-btn-simular" href="#simulador" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-6 py-3.5 rounded-xl border border-zinc-700 transition flex items-center gap-2">
             <i class="fa-solid fa-calculator text-red-400"></i> Simular Parcelas
           </a>
         </div>
@@ -89,8 +99,8 @@
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 shadow-2xl space-y-5">
           <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
             <div>
-              <span class="text-xs uppercase font-bold text-red-400 tracking-wider">Atendimento Direto</span>
-              <h2 class="text-xl font-extrabold text-white mt-0.5">Fale direto com quem decide</h2>
+              <span id="card-atend-tag" class="text-xs uppercase font-bold text-red-400 tracking-wider">Atendimento Direto</span>
+              <h2 id="card-atend-titulo" class="text-xl font-extrabold text-white mt-0.5">Fale direto com quem decide</h2>
             </div>
             <span class="bg-emerald-500/15 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">Online</span>
           </div>
@@ -100,15 +110,15 @@
               <div class="flex items-center gap-3.5">
                 <img src="img/alemao.jpg" alt="Alemão - Consultor de Vendas" onerror="this.src='https://ui-avatars.com/api/?name=Alem%C3%A3o&background=dc2626&color=fff&size=120'" class="w-12 h-12 rounded-full object-cover border-2 border-red-500 shrink-0" />
                 <div>
-                  <strong class="block text-sm text-white">Alemão — Consultor de Vendas</strong>
-                  <span class="text-xs text-zinc-400">(14) 99639-1881 • Vendas, Trocas e Financiamento</span>
+                  <strong id="alemao-cargo" class="block text-sm text-white">Alemão — Consultor de Vendas</strong>
+                  <span id="alemao-sub" class="text-xs text-zinc-400">(14) 99639-1881 • Vendas, Trocas e Financiamento</span>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <a href="https://wa.me/5514996391881?text=Ol%C3%A1%20Alem%C3%A3o!%20Vi%20o%20site%20da%20Rio%20Pardo%20Ve%C3%ADculos%20e%20quero%20negociar%20um%20ve%C3%ADculo." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3 rounded-lg text-center transition flex items-center justify-center gap-1.5">
                   <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
                 </a>
-                <a href="alemao.html" class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold py-2.5 px-3 rounded-lg border border-zinc-700 text-center transition flex items-center justify-center gap-1.5">
+                <a id="btn-cartao-digital" href="alemao.html" class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold py-2.5 px-3 rounded-lg border border-zinc-700 text-center transition flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-id-card text-red-400"></i> Cartão Digital
                 </a>
               </div>
@@ -118,15 +128,15 @@
           <div class="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
             <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800/80">
               <i class="fa-solid fa-file-invoice-dollar text-red-400 text-base mb-1 block"></i>
-              <span class="font-bold text-zinc-200">Financia Fácil</span>
+              <span id="selo-financia" class="font-bold text-zinc-200">Financia Fácil</span>
             </div>
             <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800/80">
               <i class="fa-solid fa-arrows-rotate text-red-400 text-base mb-1 block"></i>
-              <span class="font-bold text-zinc-200">Aceita Troca</span>
+              <span id="selo-troca" class="font-bold text-zinc-200">Aceita Troca</span>
             </div>
             <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800/80">
               <i class="fa-solid fa-award text-red-400 text-base mb-1 block"></i>
-              <span class="font-bold text-zinc-200">Procedência</span>
+              <span id="selo-procedencia" class="font-bold text-zinc-200">Procedência</span>
             </div>
           </div>
         </div>
@@ -138,9 +148,9 @@
   <section id="estoque" class="py-16 max-w-7xl mx-auto px-4">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-red-500">Showroom Digital</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Estoque Disponível</h2>
-        <p class="text-zinc-400 text-sm mt-1">Clique nas setas ou na foto de cada veículo para ampliar a galeria completa.</p>
+        <span id="estoque-tag" class="text-xs font-bold uppercase tracking-widest text-red-500">Showroom Digital</span>
+        <h2 id="estoque-titulo" class="text-3xl sm:text-4xl font-black text-white mt-1">Estoque Disponível</h2>
+        <p id="estoque-sub" class="text-zinc-400 text-sm mt-1">Clique nas setas ou na foto de cada veículo para ampliar a galeria completa.</p>
       </div>
 
       <!-- Busca e Filtros -->
@@ -151,9 +161,9 @@
         </div>
         <select id="filtro-categoria" class="bg-zinc-900 border border-zinc-700 focus:border-red-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
           <option id="opt-todos" value="todos">Todos os Veículos (16)</option>
-          <option value="ate30">Até R$ 30.000</option>
-          <option value="acima30">Acima de R$ 30.000</option>
-          <option value="automatico">Câmbio Automático</option>
+          <option id="opt-ate30" value="ate30">Até R$ 30.000</option>
+          <option id="opt-acima30" value="acima30">Acima de R$ 30.000</option>
+          <option id="opt-auto" value="automatico">Câmbio Automático</option>
         </select>
       </div>
     </div>
@@ -168,27 +178,27 @@
 
       <!-- Simulador -->
       <div id="simulador" class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <span class="text-xs font-bold uppercase tracking-widest text-red-500">Crédito Rápido</span>
-        <h3 class="text-2xl font-black text-white mt-1">Simulador de Financiamento</h3>
-        <p class="text-zinc-400 text-sm mt-1 mb-6">Faça uma simulação rápida e envie direto para aprovarmos sua ficha pelo WhatsApp.</p>
+        <span id="sim-tag" class="text-xs font-bold uppercase tracking-widest text-red-500">Crédito Rápido</span>
+        <h3 id="sim-titulo" class="text-2xl font-black text-white mt-1">Simulador de Financiamento</h3>
+        <p id="sim-sub" class="text-zinc-400 text-sm mt-1 mb-6">Faça uma simulação rápida e envie direto para aprovarmos sua ficha pelo WhatsApp.</p>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-zinc-300 mb-1">Escolha o veículo ou informe o valor (R$)</label>
+            <label id="lbl-sim-veiculo" class="block text-xs font-bold text-zinc-300 mb-1">Escolha o veículo ou informe o valor (R$)</label>
             <select id="sim-veiculo" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none"></select>
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-zinc-300 mb-1">Valor do Veículo (R$)</label>
+              <label id="lbl-sim-valor" class="block text-xs font-bold text-zinc-300 mb-1">Valor do Veículo (R$)</label>
               <input id="sim-valor" type="number" value="34900" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-zinc-300 mb-1">Entrada (R$)</label>
+              <label id="lbl-sim-entrada" class="block text-xs font-bold text-zinc-300 mb-1">Entrada (R$)</label>
               <input id="sim-entrada" type="number" value="10000" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-zinc-300 mb-1">Prazo desejado</label>
+            <label id="lbl-sim-prazo" class="block text-xs font-bold text-zinc-300 mb-1">Prazo desejado</label>
             <div class="grid grid-cols-4 gap-2" id="sim-prazos">
               <button type="button" data-meses="24" class="prazo-btn bg-zinc-900 border border-zinc-700 hover:border-red-500 py-2.5 rounded-xl text-xs font-bold">24x</button>
               <button type="button" data-meses="36" class="prazo-btn bg-zinc-900 border border-zinc-700 hover:border-red-500 py-2.5 rounded-xl text-xs font-bold">36x</button>
@@ -199,13 +209,13 @@
 
           <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex items-center justify-between">
             <div>
-              <span class="block text-xs text-zinc-400">Parcela estimada (<span id="sim-meses-label">48</span>x)</span>
+              <span class="block text-xs text-zinc-400"><span id="lbl-parcela-est">Parcela estimada</span> (<span id="sim-meses-label">48</span>x)</span>
               <strong id="sim-resultado" class="text-2xl font-black text-emerald-400">R$ 849,00/mês*</strong>
             </div>
-            <span class="text-[11px] text-zinc-500 max-w-[140px] text-right">*Sujeito à análise de crédito e score bancário.</span>
+            <span id="lbl-sim-aviso" class="text-[11px] text-zinc-500 max-w-[140px] text-right">*Sujeito à análise de crédito e score bancário.</span>
           </div>
 
-          <button onclick="enviarSimulacaoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+          <button id="btn-enviar-sim" onclick="enviarSimulacaoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-brands fa-whatsapp text-lg"></i> Enviar Simulação no WhatsApp
           </button>
         </div>
@@ -214,33 +224,33 @@
       <!-- Avaliação de Usado na Troca -->
       <div id="troca" class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-red-500">Troca com Troco</span>
-          <h3 class="text-2xl font-black text-white mt-1">Avalie seu Carro na Troca</h3>
-          <p class="text-zinc-400 text-sm mt-1 mb-6">Quer dar o seu veículo atual como parte do pagamento? Preencha abaixo que avaliamos na hora.</p>
+          <span id="troca-tag" class="text-xs font-bold uppercase tracking-widest text-red-500">Troca com Troco</span>
+          <h3 id="troca-titulo" class="text-2xl font-black text-white mt-1">Avalie seu Carro na Troca</h3>
+          <p id="troca-sub" class="text-zinc-400 text-sm mt-1 mb-6">Quer dar o seu veículo atual como parte do pagamento? Preencha abaixo que avaliamos na hora.</p>
 
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-zinc-300 mb-1">Seu Nome</label>
+              <label id="lbl-troca-nome" class="block text-xs font-bold text-zinc-300 mb-1">Seu Nome</label>
               <input id="troca-nome" type="text" placeholder="Ex: Carlos Silva" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
             </div>
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-zinc-300 mb-1">Seu Carro (Modelo/Motor)</label>
+                <label id="lbl-troca-modelo" class="block text-xs font-bold text-zinc-300 mb-1">Seu Carro (Modelo/Motor)</label>
                 <input id="troca-modelo" type="text" placeholder="Ex: Gol 1.0 Flex" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-zinc-300 mb-1">Ano / KM aproximada</label>
+                <label id="lbl-troca-ano" class="block text-xs font-bold text-zinc-300 mb-1">Ano / KM aproximada</label>
                 <input id="troca-ano" type="text" placeholder="Ex: 2014 • 110 mil km" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-zinc-300 mb-1">Carro da loja que você tem interesse</label>
+              <label id="lbl-troca-interesse" class="block text-xs font-bold text-zinc-300 mb-1">Carro da loja que você tem interesse</label>
               <input id="troca-interesse" type="text" placeholder="Ex: HB20 2018 ou Fiesta 2008" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
             </div>
           </div>
         </div>
 
-        <button onclick="enviarTrocaWhatsApp()" class="w-full mt-6 bg-red-600 hover:bg-red-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+        <button id="btn-enviar-troca" onclick="enviarTrocaWhatsApp()" class="w-full mt-6 bg-red-600 hover:bg-red-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
           <i class="fa-brands fa-whatsapp text-lg"></i> Solicitar Avaliação pelo WhatsApp
         </button>
       </div>
@@ -254,17 +264,17 @@
       <div class="lg:col-span-6 space-y-4">
         <span class="text-xs font-bold uppercase tracking-widest text-red-500">Santa Cruz do Rio Pardo • SP</span>
         <h2 class="text-3xl font-black text-white">Rio Pardo Veículos</h2>
-        <p class="text-zinc-300 text-sm leading-relaxed">
+        <p id="sobre-desc" class="text-zinc-300 text-sm leading-relaxed">
           Localizada no coração de Santa Cruz do Rio Pardo, a <strong>Rio Pardo Veículos</strong> atua com décadas de experiência no mercado automotivo regional, oferecendo seminovos selecionados, negociação justa na troca e parcerias com as principais financeiras.
         </p>
         <div class="space-y-2.5 text-sm text-zinc-300 pt-2">
-          <p><i class="fa-solid fa-location-dot text-red-500 w-5"></i> <strong>Endereço:</strong> Av. Tiradentes, 825 - Centro, CEP 18900-000</p>
-          <p><i class="fa-regular fa-clock text-red-500 w-5"></i> <strong>Horário:</strong> Segunda a Sexta das 08h às 18h | Sábado das 08h às 12h</p>
-          <p><i class="fa-solid fa-phone text-red-500 w-5"></i> <strong>Fixo:</strong> (14) 3372-1161 | <strong>WhatsApp:</strong> (14) 99639-1881</p>
+          <p id="sobre-end"><i class="fa-solid fa-location-dot text-red-500 w-5"></i> <strong>Endereço:</strong> Av. Tiradentes, 825 - Centro, CEP 18900-000</p>
+          <p id="sobre-hor"><i class="fa-regular fa-clock text-red-500 w-5"></i> <strong>Horário:</strong> Segunda a Sexta das 08h às 18h | Sábado das 08h às 12h</p>
+          <p id="sobre-tel"><i class="fa-solid fa-phone text-red-500 w-5"></i> <strong>Fixo:</strong> (14) 3372-1161 | <strong>WhatsApp:</strong> (14) 99639-1881</p>
           <p><i class="fa-brands fa-instagram text-red-500 w-5"></i> <strong>Instagram:</strong> <a href="https://www.instagram.com/riopardoveiculo" target="_blank" rel="noopener" class="text-red-400 hover:underline">@riopardoveiculo</a></p>
         </div>
         <div class="pt-3 flex flex-wrap gap-3">
-          <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Tiradentes+825+Santa+Cruz+do+Rio+Pardo+SP" target="_blank" rel="noopener" class="bg-white text-zinc-950 hover:bg-zinc-200 font-bold text-sm px-5 py-3 rounded-xl transition inline-flex items-center gap-2">
+          <a id="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Avenida+Tiradentes+825+Santa+Cruz+do+Rio+Pardo+SP" target="_blank" rel="noopener" class="bg-white text-zinc-950 hover:bg-zinc-200 font-bold text-sm px-5 py-3 rounded-xl transition inline-flex items-center gap-2">
             <i class="fa-solid fa-diamond-turn-right text-red-600"></i> Abrir Rota no Google Maps
           </a>
           <a href="https://www.instagram.com/riopardoveiculo" target="_blank" rel="noopener" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm px-5 py-3 rounded-xl border border-zinc-700 transition inline-flex items-center gap-2">
@@ -273,7 +283,7 @@
           <a href="https://share.google/eHE2CM3NUza83hgOQ" target="_blank" rel="noopener" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm px-5 py-3 rounded-xl border border-zinc-700 transition inline-flex items-center gap-2">
             <i class="fa-brands fa-facebook text-blue-500"></i> Facebook
           </a>
-          <a href="alemao.html" class="bg-red-600/15 hover:bg-red-600/25 text-red-400 font-bold text-sm px-5 py-3 rounded-xl border border-red-500/30 transition inline-flex items-center gap-2">
+          <a id="btn-cartao-sobre" href="alemao.html" class="bg-red-600/15 hover:bg-red-600/25 text-red-400 font-bold text-sm px-5 py-3 rounded-xl border border-red-500/30 transition inline-flex items-center gap-2">
             <i class="fa-solid fa-id-card"></i> Cartão Digital do Consultor
           </a>
         </div>
@@ -299,7 +309,7 @@
       <div>
         <strong class="text-white">Rio Pardo Veículos</strong> • Av. Tiradentes, 825 - Centro - Santa Cruz do Rio Pardo - SP
       </div>
-      <div>
+      <div id="footer-dev">
         Desenvolvido por <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white font-semibold">Legião Técnica Group</a>
       </div>
     </div>
@@ -334,357 +344,4 @@
   </div>
 
   <!-- Botões Circulares de Navegação Rápida -->
-  <div class="fixed bottom-5 left-5 z-40 flex flex-col gap-2">
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir para o topo" class="w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 shadow-lg flex items-center justify-center transition cursor-pointer">
-      <i class="fa-solid fa-arrow-up text-xs"></i>
-    </button>
-    <button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Ir para o rodapé" class="w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 shadow-lg flex items-center justify-center transition cursor-pointer">
-      <i class="fa-solid fa-arrow-down text-xs"></i>
-    </button>
-  </div>
-
-  <!-- Banner LGPD -->
-  <div id="rp-lgpd" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-zinc-900/95 backdrop-blur-md border border-zinc-700 border-l-4 border-l-red-500 text-zinc-200 p-4 rounded-xl shadow-2xl">
-    <div class="text-xs leading-relaxed">
-      <strong class="text-white block mb-1">Privacidade & Transparência (LGPD)</strong>
-      Utilizamos apenas recursos essenciais para melhorar sua navegação e facilitar o atendimento via WhatsApp.
-      <div class="mt-3 flex justify-end">
-        <button onclick="localStorage.setItem('rp_lgpd_ok','1');document.getElementById('rp-lgpd').classList.add('hidden')" class="bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-1.5 rounded-lg transition cursor-pointer">Entendi</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    if (!localStorage.getItem('rp_lgpd_ok')) {
-      document.getElementById('rp-lgpd').classList.remove('hidden');
-    }
-
-    const estoque = [
-      { modelo: "Hyundai HB20 1.0 Flex", fotos: ["img/IMG-20261206-WA0061.jpg"], ano: 2018, preco: 55000, km: "61.000 km", cor: "Branco", cambio: "Manual", obs: "Completo, novíssimo", destaque: "Destaque" },
-      { modelo: "Ford EcoSport 1.6 Flex", fotos: ["img/IMG-20261206-WA0056.jpg"], ano: 2011, preco: 44500, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo, top", destaque: "SUV" },
-      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2011, fotos: ["img/IMG-20261206-WA0044.jpg"], preco: 34900, km: "157.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
-      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2010, fotos: ["img/IMG-20261206-WA0062.jpg"], preco: 33900, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
-      { modelo: "Ford EcoSport XLS 1.6 Flex", fotos: ["img/IMG-20261206-WA0059.jpg"], ano: 2007, preco: 31000, km: "158.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "SUV" },
-      { modelo: "Chevrolet Vectra Elite 2.0 Flex", fotos: ["img/IMG-20261206-WA0046.jpg", "img/vectra-2.jpeg"], ano: 2006, preco: 32500, km: "150.000 km", cor: "Prata", cambio: "Automático", obs: "Completo, teto solar, banco em couro", destaque: "Teto Solar" },
-      { modelo: "Chevrolet Prisma 1.4 Flex", fotos: ["img/IMG-20261206-WA0055.jpg"], ano: 2009, preco: 30000, km: "136.000 km", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica", destaque: "Sedan" },
-      { modelo: "VW Fox 1.6 Flex", fotos: ["img/IMG-20261206-WA0043.jpg"], ano: 2010, preco: 29900, km: "190.000 km", cor: "Preto", cambio: "Manual", obs: "Completo", destaque: "Completo" },
-      { modelo: "Ford Fiesta Sedan 1.6 Flex", fotos: ["img/IMG-20261206-WA0049.jpg"], ano: 2008, preco: 28800, km: "Consulte", cor: "Prata/Bege", cambio: "Manual", obs: "Completo", destaque: "Sedan" },
-      {
-        modelo: "Ford Fiesta Hatch 1.0 Flex",
-        fotos: [
-          "img/fiesta-1.jpg",
-          "img/fiesta-2.jpg",
-          "img/fiesta-3.jpg",
-          "img/fiesta-4.jpg",
-          "img/fiesta-5.jpg",
-          "img/fiesta-6.jpg",
-          "img/fiesta-7.jpg",
-          "img/fiesta-8.jpg",
-          "img/fiesta-9.jpg"
-        ],
-        ano: 2008,
-        preco: 26500,
-        km: "150.000 km",
-        cor: "Azul",
-        cambio: "Manual",
-        obs: "Completo, novíssimo",
-        destaque: "Novidade"
-      },
-      { modelo: "Chevrolet Meriva 1.8 Flex", fotos: ["img/IMG-20261206-WA0057.jpg"], ano: 2006, preco: 26000, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Completo, espaçosa", destaque: "Família" },
-      { modelo: "Chevrolet Corsa Sedan", fotos: ["img/IMG-20261206-WA0050.jpg"], ano: 2005, preco: 25000, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica e ar-condicionado", destaque: "Ar + Dir" },
-      { modelo: "Fiat Palio ELX 1.3", fotos: ["img/IMG-20261206-WA0042.jpg"], ano: 2005, preco: 24500, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Direção hidráulica", destaque: "Econômico" },
-      { modelo: "VW Gol G4 1.0 Flex", fotos: ["img/IMG-20261206-WA0053.jpg"], ano: 2007, preco: 24000, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Vidro e trava, bem conservado", destaque: "Oportunidade" },
-      {
-        modelo: "Ford Ka 1.0 Flex",
-        fotos: [
-          "img/ka-1.jpg",
-          "img/ka-2.jpg",
-          "img/ka-3.jpg",
-          "img/ka-4.jpg",
-          "img/ka-5.jpg",
-          "img/ka-6.jpg",
-          "img/ka-7.jpg"
-        ],
-        ano: 2009,
-        preco: 23500,
-        km: "150.000 km",
-        cor: "Prata",
-        cambio: "Manual",
-        obs: "Completo, rodas de liga, engate",
-        destaque: "Novidade"
-      },
-      { modelo: "VW Gol 1.0 Gasolina", fotos: ["img/IMG-20261128-WA0024.jpg"], ano: 2000, preco: 14000, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Bem conservado, financia", destaque: "Entrada Baixa" }
-    ];
-
-    // Atualiza contadores dinamicamente
-    document.getElementById('hero-total-estoque').innerText = `Ver Estoque Completo (${estoque.length})`;
-    document.getElementById('opt-todos').innerText = `Todos os Veículos (${estoque.length})`;
-
-    const grid = document.getElementById('grid-veiculos');
-    const selectSim = document.getElementById('sim-veiculo');
-    const indicesCard = {};
-
-    estoque.forEach((c) => {
-      if (c.preco > 0) {
-        const opt = document.createElement('option');
-        opt.value = c.preco;
-        opt.textContent = `${c.modelo} (${c.ano}) - R$ ${c.preco.toLocaleString('pt-BR')}`;
-        selectSim.appendChild(opt);
-      }
-    });
-
-    function mudarFotoCard(uid, delta) {
-      const c = estoque[uid];
-      if (!c || !c.fotos || c.fotos.length <= 1) return;
-      const total = c.fotos.length;
-      indicesCard[uid] = ((indicesCard[uid] || 0) + delta + total) % total;
-      const idx = indicesCard[uid];
-      const imgEl = document.getElementById(`card-img-${uid}`);
-      const cntEl = document.getElementById(`card-cnt-${uid}`);
-      if (imgEl) imgEl.src = c.fotos[idx];
-      if (cntEl) cntEl.innerText = `${idx + 1}/${total}`;
-      c.fotos.forEach((_, i) => {
-        const dot = document.getElementById(`card-dot-${uid}-${i}`);
-        if (dot) dot.className = `h-1.5 rounded-full transition-all ${i === idx ? 'w-4 bg-red-500' : 'w-1.5 bg-white/50'}`;
-      });
-    }
-
-    // Modal Galeria Tela Cheia
-    let modalCarroIdx = 0;
-    let modalFotoIdx = 0;
-
-    function abrirModalGaleria(uid) {
-      const c = estoque[uid];
-      if (!c || !c.fotos || !c.fotos.length) return;
-      modalCarroIdx = uid;
-      modalFotoIdx = indicesCard[uid] || 0;
-      document.getElementById('modal-gal-titulo').innerText = `${c.modelo} (${c.ano})`;
-      document.getElementById('modal-gal-sub').innerText = `${c.cor} • ${c.cambio} • ${c.km} • R$ ${c.preco.toLocaleString('pt-BR')}`;
-      const multi = c.fotos.length > 1;
-      document.getElementById('modal-gal-prev').style.display = multi ? 'flex' : 'none';
-      document.getElementById('modal-gal-next').style.display = multi ? 'flex' : 'none';
-      atualizarModalGaleria();
-      document.getElementById('modal-galeria').classList.remove('hidden');
-    }
-
-    function fecharModalGaleria() {
-      document.getElementById('modal-galeria').classList.add('hidden');
-    }
-
-    function navegarModalGaleria(delta) {
-      const c = estoque[modalCarroIdx];
-      if (!c) return;
-      const total = c.fotos.length;
-      modalFotoIdx = (modalFotoIdx + delta + total) % total;
-      atualizarModalGaleria();
-    }
-
-    function selecionarFotoModal(idx) {
-      modalFotoIdx = idx;
-      atualizarModalGaleria();
-    }
-
-    function atualizarModalGaleria() {
-      const c = estoque[modalCarroIdx];
-      document.getElementById('modal-gal-img').src = c.fotos[modalFotoIdx];
-      document.getElementById('modal-gal-contador').innerText = `Foto ${modalFotoIdx + 1} de ${c.fotos.length}`;
-      const thumbs = document.getElementById('modal-gal-thumbs');
-      thumbs.innerHTML = c.fotos.map((src, i) => `
-        <button type="button" onclick="selecionarFotoModal(${i})" class="shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition cursor-pointer ${i === modalFotoIdx ? 'border-red-500 scale-105' : 'border-zinc-700 opacity-60 hover:opacity-100'}">
-          <img src="${src}" alt="Miniatura ${i + 1}" class="w-full h-full object-cover" />
-        </button>
-      `).join('');
-    }
-
-const traducoes = {
-      pt: {
-        vendedor: "Falar com Vendedor",
-        heroH1: 'O carro certo para você sair dirigindo <span class="text-red-500">hoje mesmo.</span>',
-        heroP: 'Tradição, procedência e negociação transparente em <strong>Santa Cruz do Rio Pardo</strong>. Veículos revisados, aceitamos seu usado na troca e aprovamos seu financiamento com agilidade.',
-        simular: "Simular Parcelas",
-        estoqueTitulo: "Estoque Disponível",
-        estoqueSub: "Clique nas setas ou na foto de cada veículo para ampliar a galeria completa.",
-        simTitulo: "Simulador de Financiamento",
-        trocaTitulo: "Avalie seu Carro na Troca"
-      },
-      en: {
-        vendedor: "Talk to Sales",
-        heroH1: 'The right car for you to drive away <span class="text-red-500">today.</span>',
-        heroP: 'Tradition, verified history, and transparent deals in <strong>Santa Cruz do Rio Pardo</strong>. Inspected vehicles, trade-ins accepted, and fast financing approval.',
-        simular: "Estimate Payments",
-        estoqueTitulo: "Available Inventory",
-        estoqueSub: "Click the arrows or photo on any vehicle to view the full gallery.",
-        simTitulo: "Financing Calculator",
-        trocaTitulo: "Value Your Trade-In"
-      },
-      es: {
-        vendedor: "Hablar con Vendedor",
-        heroH1: 'El auto ideal para salir manejando <span class="text-red-500">hoy mismo.</span>',
-        heroP: 'Tradición, procedencia y negociación transparente en <strong>Santa Cruz do Rio Pardo</strong>. Vehículos revisados, aceptamos tu usado en parte de pago y financiamiento ágil.',
-        simular: "Simular Cuotas",
-        estoqueTitulo: "Inventario Disponible",
-        estoqueSub: "Haz clic en las flechas o en la foto de cada vehículo para ampliar la galería.",
-        simTitulo: "Simulador de Financiamiento",
-        trocaTitulo: "Cotiza tu Auto en Parte de Pago"
-      }
-    };
-
-    function mudarIdioma(lang) {
-      const t = traducoes[lang] || traducoes.pt;
-      ['pt', 'en', 'es'].forEach(l => {
-        const btn = document.getElementById(`lang-${l}`);
-        if (btn) btn.className = l === lang
-          ? "px-2 py-1 rounded-lg bg-red-600 text-white transition cursor-pointer"
-          : "px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer";
-      });
-      document.getElementById('txt-btn-vendedor').innerText = t.vendedor;
-      document.querySelector('h1').innerHTML = t.heroH1;
-      document.querySelector('section p.text-zinc-300').innerHTML = t.heroP;
-      document.querySelector('a[href="#simulador"]').innerHTML = `<i class="fa-solid fa-calculator text-red-400"></i> ${t.simular}`;
-      document.querySelector('#estoque h2').innerText = t.estoqueTitulo;
-      document.querySelector('#estoque p.text-zinc-400').innerText = t.estoqueSub;
-      document.querySelector('#simulador h3').innerText = t.simTitulo;
-      document.querySelector('#troca h3').innerText = t.trocaTitulo;
-    }
-
-    function renderEstoque() {
-      const termo = document.getElementById('busca-carro').value.toLowerCase();
-      const cat = document.getElementById('filtro-categoria').value;
-      grid.innerHTML = '';
-
-      estoque.forEach((c, uid) => {
-        const matchTexto = `${c.modelo} ${c.ano} ${c.obs} ${c.cor}`.toLowerCase().includes(termo);
-        if (!matchTexto) return;
-        if (cat === 'ate30' && !(c.preco > 0 && c.preco <= 30000)) return;
-        if (cat === 'acima30' && !(c.preco > 30000)) return;
-        if (cat === 'automatico' && c.cambio !== 'Automático') return;
-
-        const fotos = c.fotos || (c.img ? [c.img] : []);
-        const idxAtual = indicesCard[uid] || 0;
-        const temMulti = fotos.length > 1;
-        const precoFmt = c.preco > 0 ? `R$ ${c.preco.toLocaleString('pt-BR')}` : 'Consulte o Valor';
-        const msgWpp = encodeURIComponent(`Olá! Vi o *${c.modelo} (${c.ano})* no site da Rio Pardo Veículos e gostaria de mais informações.`);
-
-        const card = document.createElement('div');
-        card.className = "bg-zinc-900 border border-zinc-800 hover:border-red-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition shadow-lg group";
-        card.innerHTML = `
-          <div>
-            <div class="relative h-72 sm:h-80 bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
-              ${fotos.length ? `<img id="card-img-${uid}" src="${fotos[idxAtual]}" alt="${c.modelo}" onclick="abrirModalGaleria(${uid})" class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
-              <div class="${fotos.length ? 'hidden' : 'flex'} flex-col items-center justify-center p-5 text-center">
-                <i class="fa-solid fa-car text-4xl text-zinc-600 mb-2"></i>
-                <span class="text-xs text-zinc-400">Foto em atualização</span>
-              </div>
-
-              ${temMulti ? `
-                <button type="button" onclick="event.stopPropagation();mudarFotoCard(${uid},-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center shadow transition cursor-pointer" title="Foto anterior">
-                  <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-                <button type="button" onclick="event.stopPropagation();mudarFotoCard(${uid},1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center shadow transition cursor-pointer" title="Próxima foto">
-                  <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
-                <span id="card-cnt-${uid}" onclick="abrirModalGaleria(${uid})" class="absolute bottom-9 right-2.5 bg-zinc-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15 cursor-pointer">
-                  <i class="fa-regular fa-images mr-1 text-red-400"></i>${idxAtual + 1}/${fotos.length}
-                </span>
-                <div class="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-1">
-                  ${fotos.map((_, i) => `<span id="card-dot-${uid}-${i}" class="h-1.5 rounded-full transition-all ${i === idxAtual ? 'w-4 bg-red-500' : 'w-1.5 bg-white/50'}"></span>`).join('')}
-                </div>
-              ` : ''}
-
-              <span class="absolute top-3 left-3 bg-red-600/95 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">${c.destaque}</span>
-              <span class="absolute top-3 right-3 bg-zinc-950/90 backdrop-blur-sm text-zinc-200 text-xs font-bold px-2.5 py-1 rounded-lg border border-zinc-700 shadow">${c.ano}</span>
-              <span class="absolute bottom-2 left-3 bg-zinc-950/85 backdrop-blur-sm text-zinc-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-md border border-zinc-800">${c.cor} • ${c.cambio} • ${c.km}</span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">${c.modelo}</h3>
-              <p class="text-xs text-zinc-400 mt-1">${c.obs}</p>
-              <div class="mt-4 pt-3 border-t border-zinc-800 flex items-baseline justify-between">
-                <span class="text-xs text-zinc-400">À vista ou financiado</span>
-                <strong class="text-2xl font-black text-white">${precoFmt}</strong>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5 flex gap-2">
-            <a href="https://wa.me/5514996391881?text=${msgWpp}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-3 rounded-xl text-center transition flex items-center justify-center gap-1.5">
-              <i class="fa-brands fa-whatsapp text-sm"></i> Tenho Interesse
-            </a>
-            ${c.preco > 0 ? `<button onclick="selecionarParaSimular(${c.preco})" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold px-3.5 py-3 rounded-xl border border-zinc-700 transition cursor-pointer" title="Simular financiamento"><i class="fa-solid fa-calculator"></i></button>` : ''}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    document.getElementById('busca-carro').addEventListener('input', renderEstoque);
-    document.getElementById('filtro-categoria').addEventListener('change', renderEstoque);
-
-    // Lógica do Simulador
-    let mesesSelecionados = 48;
-    function calcularParcela() {
-      const valor = parseFloat(document.getElementById('sim-valor').value) || 0;
-      const entrada = parseFloat(document.getElementById('sim-entrada').value) || 0;
-      const financiado = Math.max(valor - entrada, 0);
-      const taxa = 0.0189;
-      const parcela = financiado > 0 ? (financiado * taxa) / (1 - Math.pow(1 + taxa, -mesesSelecionados)) : 0;
-      document.getElementById('sim-meses-label').innerText = mesesSelecionados;
-      document.getElementById('sim-resultado').innerText = `R$ ${parcela.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mês*`;
-    }
-
-    function selecionarParaSimular(preco) {
-      document.getElementById('sim-valor').value = preco;
-      document.getElementById('sim-entrada').value = Math.round(preco * 0.25);
-      calcularParcela();
-      document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    selectSim.addEventListener('change', (e) => selecionarParaSimular(parseFloat(e.target.value)));
-    document.getElementById('sim-valor').addEventListener('input', calcularParcela);
-    document.getElementById('sim-entrada').addEventListener('input', calcularParcela);
-
-    document.querySelectorAll('.prazo-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.prazo-btn').forEach(b => {
-          b.className = "prazo-btn bg-zinc-900 border border-zinc-700 hover:border-red-500 py-2.5 rounded-xl text-xs font-bold";
-        });
-        btn.className = "prazo-btn bg-red-600 border border-red-500 text-white py-2.5 rounded-xl text-xs font-bold";
-        mesesSelecionados = parseInt(btn.dataset.meses);
-        calcularParcela();
-      });
-    });
-
-    function enviarSimulacaoWhatsApp() {
-      const valor = document.getElementById('sim-valor').value;
-      const entrada = document.getElementById('sim-entrada').value;
-      const res = document.getElementById('sim-resultado').innerText;
-      const msg = encodeURIComponent(`Olá! Fiz uma simulação no site da Rio Pardo Veículos:\n• Valor do veículo: R$ ${valor}\n• Entrada: R$ ${entrada}\n• Prazo: ${mesesSelecionados}x (estimativa ${res})\nGostaria de verificar a aprovação!`);
-      window.open(`https://wa.me/5514996391881?text=${msg}`, '_blank');
-    }
-
-    function enviarTrocaWhatsApp() {
-      const nome = document.getElementById('troca-nome').value || 'Cliente';
-      const modelo = document.getElementById('troca-modelo').value || 'Não informado';
-      const ano = document.getElementById('troca-ano').value || 'Não informado';
-      const interesse = document.getElementById('troca-interesse').value || 'Estoque da loja';
-      const msg = encodeURIComponent(`Olá! Sou ${nome} e gostaria de avaliar meu carro na troca:\n• Meu carro: ${modelo} (${ano})\n• Interesse: ${interesse}`);
-      window.open(`https://wa.me/5514996391881?text=${msg}`, '_blank');
-    }
-
-    // Teclas de atalho na galeria e blindagem anti-cópia
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('keydown', e => {
-      const modalAberto = !document.getElementById('modal-galeria').classList.contains('hidden');
-      if (modalAberto) {
-        if (e.key === 'Escape') fecharModalGaleria();
-        if (e.key === 'ArrowLeft') navegarModalGaleria(-1);
-        if (e.key === 'ArrowRight') navegarModalGaleria(1);
-      }
-      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','i','j','c'].includes(e.key)) || (e.ctrlKey && ['u','U','s','S','c','C'].includes(e.key) && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName))) {
-        e.preventDefault();
-      }
-    });
-
-    renderEstoque();
-    calcularParcela();
-  </script>
-</body>
-</html>
+  <div class="fixed bottom-5 left-5 z-40
