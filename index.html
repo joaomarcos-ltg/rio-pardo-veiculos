@@ -390,7 +390,7 @@
         km: "150.000 km",
         cor: "Azul",
         cambio: "Manual",
-        obs: "Completo, novíssimo, 9 fotos",
+        obs: "Completo, novíssimo",
         destaque: "Novidade"
       },
       { modelo: "Chevrolet Meriva 1.8 Flex", fotos: ["img/IMG-20261206-WA0057.jpg"], ano: 2006, preco: 26000, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Completo, espaçosa", destaque: "Família" },
@@ -521,8 +521,8 @@
         card.className = "bg-zinc-900 border border-zinc-800 hover:border-red-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition shadow-lg group";
         card.innerHTML = `
           <div>
-            <div class="relative h-56 bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
-              ${fotos.length ? `<img id="card-img-${uid}" src="${fotos[idxAtual]}" alt="${c.modelo}" onclick="abrirModalGaleria(${uid})" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
+            <div class="relative h-72 sm:h-80 bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
+              ${fotos.length ? `<img id="card-img-${uid}" src="${fotos[idxAtual]}" alt="${c.modelo}" onclick="abrirModalGaleria(${uid})" class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
               <div class="${fotos.length ? 'hidden' : 'flex'} flex-col items-center justify-center p-5 text-center">
                 <i class="fa-solid fa-car text-4xl text-zinc-600 mb-2"></i>
                 <span class="text-xs text-zinc-400">Foto em atualização</span>
