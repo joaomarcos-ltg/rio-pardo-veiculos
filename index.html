@@ -58,6 +58,21 @@
       <div class="flex items-center gap-2.5">
         <a href="https://wa.me/5514996391881?text=Ol%C3%A1%20Alem%C3%A3o!%20Vim%20pelo%20site%20da%20Rio%20Pardo%20Ve%C3%ADculos%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-950/50 flex items-center gap-2 transition">
           <i class="fa-brands fa-whatsapp text-base"></i>
+          
+ <div class="flex items-center gap-2.5">
+        <!-- Seletor de Idiomas -->
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl p-1 text-[11px] font-bold">
+          <button type="button" onclick="mudarIdioma('pt')" id="lang-pt" class="px-2 py-1 rounded-lg bg-red-600 text-white transition cursor-pointer">PT</button>
+          <button type="button" onclick="mudarIdioma('en')" id="lang-en" class="px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer">EN</button>
+          <button type="button" onclick="mudarIdioma('es')" id="lang-es" class="px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer">ES</button>
+        </div>
+
+        <a href="https://wa.me/5514996391881?text=Ol%C3%A1%20Alem%C3%A3o!%20Vim%20pelo%20site%20da%20Rio%20Pardo%20Ve%C3%ADculos%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-950/50 flex items-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span id="txt-btn-vendedor">Falar com Vendedor</span>
+        </a>
+      </div>         
+          
           <span>Falar com Vendedor</span>
         </a>
       </div>
@@ -497,6 +512,57 @@
           <img src="${src}" alt="Miniatura ${i + 1}" class="w-full h-full object-cover" />
         </button>
       `).join('');
+    }
+
+const traducoes = {
+      pt: {
+        vendedor: "Falar com Vendedor",
+        heroH1: 'O carro certo para você sair dirigindo <span class="text-red-500">hoje mesmo.</span>',
+        heroP: 'Tradição, procedência e negociação transparente em <strong>Santa Cruz do Rio Pardo</strong>. Veículos revisados, aceitamos seu usado na troca e aprovamos seu financiamento com agilidade.',
+        simular: "Simular Parcelas",
+        estoqueTitulo: "Estoque Disponível",
+        estoqueSub: "Clique nas setas ou na foto de cada veículo para ampliar a galeria completa.",
+        simTitulo: "Simulador de Financiamento",
+        trocaTitulo: "Avalie seu Carro na Troca"
+      },
+      en: {
+        vendedor: "Talk to Sales",
+        heroH1: 'The right car for you to drive away <span class="text-red-500">today.</span>',
+        heroP: 'Tradition, verified history, and transparent deals in <strong>Santa Cruz do Rio Pardo</strong>. Inspected vehicles, trade-ins accepted, and fast financing approval.',
+        simular: "Estimate Payments",
+        estoqueTitulo: "Available Inventory",
+        estoqueSub: "Click the arrows or photo on any vehicle to view the full gallery.",
+        simTitulo: "Financing Calculator",
+        trocaTitulo: "Value Your Trade-In"
+      },
+      es: {
+        vendedor: "Hablar con Vendedor",
+        heroH1: 'El auto ideal para salir manejando <span class="text-red-500">hoy mismo.</span>',
+        heroP: 'Tradición, procedencia y negociación transparente en <strong>Santa Cruz do Rio Pardo</strong>. Vehículos revisados, aceptamos tu usado en parte de pago y financiamiento ágil.',
+        simular: "Simular Cuotas",
+        estoqueTitulo: "Inventario Disponible",
+        estoqueSub: "Haz clic en las flechas o en la foto de cada vehículo para ampliar la galería.",
+        simTitulo: "Simulador de Financiamiento",
+        trocaTitulo: "Cotiza tu Auto en Parte de Pago"
+      }
+    };
+
+    function mudarIdioma(lang) {
+      const t = traducoes[lang] || traducoes.pt;
+      ['pt', 'en', 'es'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (btn) btn.className = l === lang
+          ? "px-2 py-1 rounded-lg bg-red-600 text-white transition cursor-pointer"
+          : "px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer";
+      });
+      document.getElementById('txt-btn-vendedor').innerText = t.vendedor;
+      document.querySelector('h1').innerHTML = t.heroH1;
+      document.querySelector('section p.text-zinc-300').innerHTML = t.heroP;
+      document.querySelector('a[href="#simulador"]').innerHTML = `<i class="fa-solid fa-calculator text-red-400"></i> ${t.simular}`;
+      document.querySelector('#estoque h2').innerText = t.estoqueTitulo;
+      document.querySelector('#estoque p.text-zinc-400').innerText = t.estoqueSub;
+      document.querySelector('#simulador h3').innerText = t.simTitulo;
+      document.querySelector('#troca h3').innerText = t.trocaTitulo;
     }
 
     function renderEstoque() {
