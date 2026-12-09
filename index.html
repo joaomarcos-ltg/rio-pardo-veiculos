@@ -79,7 +79,7 @@
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#estoque" class="bg-red-600 hover:bg-red-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-red-950/50 transition flex items-center gap-2">
-            <i class="fa-solid fa-magnifying-glass"></i> Ver Estoque Completo (17)
+            <i class="fa-solid fa-magnifying-glass"></i> <span id="hero-total-estoque">Ver Estoque Completo (16)</span>
           </a>
           <a href="#simulador" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-6 py-3.5 rounded-xl border border-zinc-700 transition flex items-center gap-2">
             <i class="fa-solid fa-calculator text-red-400"></i> Simular Parcelas
@@ -116,8 +116,6 @@
                 </a>
               </div>
             </div>
-
-
           </div>
 
           <div class="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
@@ -145,7 +143,7 @@
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-red-500">Showroom Digital</span>
         <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Estoque Disponível</h2>
-        <p class="text-zinc-400 text-sm mt-1">Todos os veículos com opção de financiamento e avaliação do seu usado na troca.</p>
+        <p class="text-zinc-400 text-sm mt-1">Clique nas setas ou na foto de cada veículo para ampliar a galeria completa.</p>
       </div>
 
       <!-- Busca e Filtros -->
@@ -155,7 +153,7 @@
           <input id="busca-carro" type="text" placeholder="Buscar modelo, ano ou marca..." class="w-full sm:w-64 bg-zinc-900 border border-zinc-700 focus:border-red-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white outline-none" />
         </div>
         <select id="filtro-categoria" class="bg-zinc-900 border border-zinc-700 focus:border-red-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-          <option value="todos">Todos os Veículos (17)</option>
+          <option id="opt-todos" value="todos">Todos os Veículos (16)</option>
           <option value="ate30">Até R$ 30.000</option>
           <option value="acima30">Acima de R$ 30.000</option>
           <option value="automatico">Câmbio Automático</option>
@@ -240,7 +238,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-zinc-300 mb-1">Carro da loja que você tem interesse</label>
-              <input id="troca-interesse" type="text" placeholder="Ex: HB20 2018 ou EcoSport 2011" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+              <input id="troca-interesse" type="text" placeholder="Ex: HB20 2018 ou Fiesta 2008" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white outline-none" />
             </div>
           </div>
         </div>
@@ -310,6 +308,34 @@
     </div>
   </footer>
 
+  <!-- Modal Galeria Estilo Mercado Livre (Tela Cheia) -->
+  <div id="modal-galeria" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)fecharModalGaleria()">
+    <div class="max-w-4xl w-full bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="modal-gal-titulo" class="text-base sm:text-lg font-extrabold text-white"></h3>
+          <p id="modal-gal-sub" class="text-xs text-zinc-400"></p>
+        </div>
+        <button type="button" onclick="fecharModalGaleria()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-red-600 text-white flex items-center justify-center transition cursor-pointer" title="Fechar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="relative bg-zinc-950 flex items-center justify-center h-[58vh] sm:h-[65vh]">
+        <img id="modal-gal-img" src="" alt="" class="max-h-full max-w-full object-contain select-none" />
+        <button id="modal-gal-prev" type="button" onclick="navegarModalGaleria(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 flex items-center justify-center shadow-lg transition cursor-pointer">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="modal-gal-next" type="button" onclick="navegarModalGaleria(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 flex items-center justify-center shadow-lg transition cursor-pointer">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <span id="modal-gal-contador" class="absolute bottom-3 right-3 bg-zinc-950/90 text-zinc-200 text-xs font-bold px-3 py-1 rounded-full border border-zinc-700"></span>
+      </div>
+
+      <div id="modal-gal-thumbs" class="p-3 bg-zinc-900 border-t border-zinc-800 flex items-center gap-2 overflow-x-auto"></div>
+    </div>
+  </div>
+
   <!-- Botões Circulares de Navegação Rápida -->
   <div class="fixed bottom-5 left-5 z-40 flex flex-col gap-2">
     <button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir para o topo" class="w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 shadow-lg flex items-center justify-center transition cursor-pointer">
@@ -337,29 +363,71 @@
     }
 
     const estoque = [
-      { modelo: "Hyundai HB20 1.0 Flex", img: "img/IMG-20261206-WA0061.jpg", ano: 2018, preco: 55000, km: "61.000 km", cor: "Branco", cambio: "Manual", obs: "Completo, novíssimo", destaque: "Destaque" },
-      { modelo: "Ford EcoSport 1.6 Flex", img: "img/IMG-20261206-WA0056.jpg", ano: 2011, preco: 44500, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo, top", destaque: "SUV" },
-      { modelo: "Chevrolet Zafira Elite 2.0 Flex", img: "img/IMG-20261206-WA0058.jpg", ano: 2007, preco: 38500, km: "244.000 km", cor: "Preto", cambio: "Automático", obs: "7 lugares, banco em couro, completo", destaque: "7 Lugares" },
-      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2011, img: "img/IMG-20261206-WA0044.jpg", preco: 34900, km: "157.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
-      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2010, img: "img/IMG-20261206-WA0062.jpg", preco: 33900, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
-      { modelo: "Ford EcoSport XLS 1.6 Flex", img: "img/IMG-20261206-WA0059.jpg", ano: 2007, preco: 31000, km: "158.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "SUV" },
-      { modelo: "Chevrolet Vectra Elite 2.0 Flex", img: "img/IMG-20261206-WA0046.jpg", ano: 2006, preco: 30900, km: "Consulte", cor: "Prata", cambio: "Automático", obs: "Teto solar, couro, top", destaque: "Teto Solar" },
-      { modelo: "Chevrolet Prisma LT 1.4 Flex", img: "img/IMG-20261206-WA0047.jpg", ano: 2009, preco: 30000, km: "180.000 km", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica e ar-condicionado", destaque: "Sedan" },
-      { modelo: "VW Fox 1.6 Flex", img: "img/IMG-20261206-WA0043.jpg", ano: 2010, preco: 29900, km: "190.000 km", cor: "Preto", cambio: "Manual", obs: "Completo", destaque: "Completo" },
-      { modelo: "Ford Fiesta Sedan 1.6 Flex", img: "img/IMG-20261206-WA0049.jpg", ano: 2008, preco: 28800, km: "Consulte", cor: "Prata/Bege", cambio: "Manual", obs: "Completo", destaque: "Sedan" },
-      { modelo: "Chevrolet Classic LS 1.0 Flex", img: "img/IMG-20261206-WA0051.jpg", ano: 2011, preco: 27500, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Direção hidráulica, vidro e trava", destaque: "Econômico" },
-      { modelo: "Chevrolet Meriva 1.8 Flex", img: "img/IMG-20261206-WA0057.jpg", ano: 2006, preco: 26000, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Completo, espaçosa", destaque: "Família" },
-      { modelo: "Chevrolet Corsa Sedan", img: "img/IMG-20261206-WA0050.jpg", ano: 2005, preco: 25000, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica e ar-condicionado", destaque: "Ar + Dir" },
-      { modelo: "Fiat Palio ELX 1.3", img: "img/IMG-20261206-WA0042.jpg", ano: 2005, preco: 24500, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Direção hidráulica", destaque: "Econômico" },
-      { modelo: "VW Gol G4 1.0 Flex", img: "img/IMG-20261206-WA0053.jpg", ano: 2007, preco: 24000, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Vidro e trava, bem conservado", destaque: "Oportunidade" },
-      { modelo: "VW Gol 1.0 Gasolina", img: "img/IMG-20261128-WA0024.jpg", ano: 2000, preco: 15500, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Bem conservado, financia", destaque: "Entrada Baixa" },
-      { modelo: "Chevrolet Prisma 1.4 Flex", img: "img/IMG-20261206-WA0055.jpg", ano: 2009, preco: 30000, km: "136.000 km", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica", destaque: "Consulte" }
+      { modelo: "Hyundai HB20 1.0 Flex", fotos: ["img/IMG-20261206-WA0061.jpg"], ano: 2018, preco: 55000, km: "61.000 km", cor: "Branco", cambio: "Manual", obs: "Completo, novíssimo", destaque: "Destaque" },
+      { modelo: "Ford EcoSport 1.6 Flex", fotos: ["img/IMG-20261206-WA0056.jpg"], ano: 2011, preco: 44500, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo, top", destaque: "SUV" },
+      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2011, fotos: ["img/IMG-20261206-WA0044.jpg"], preco: 34900, km: "157.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
+      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2010, fotos: ["img/IMG-20261206-WA0062.jpg"], preco: 33900, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
+      { modelo: "Ford EcoSport XLS 1.6 Flex", fotos: ["img/IMG-20261206-WA0059.jpg"], ano: 2007, preco: 31000, km: "158.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "SUV" },
+      { modelo: "Chevrolet Vectra Elite 2.0 Flex", fotos: ["img/IMG-20261206-WA0046.jpg", "img/vectra-2.jpeg"], ano: 2006, preco: 30900, km: "150.000 km", cor: "Prata", cambio: "Automático", obs: "Completo, teto solar, banco em couro", destaque: "Teto Solar" },
+      { modelo: "Chevrolet Prisma 1.4 Flex", fotos: ["img/IMG-20261206-WA0055.jpg"], ano: 2009, preco: 30000, km: "136.000 km", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica", destaque: "Sedan" },
+      { modelo: "VW Fox 1.6 Flex", fotos: ["img/IMG-20261206-WA0043.jpg"], ano: 2010, preco: 29900, km: "190.000 km", cor: "Preto", cambio: "Manual", obs: "Completo", destaque: "Completo" },
+      { modelo: "Ford Fiesta Sedan 1.6 Flex", fotos: ["img/IMG-20261206-WA0049.jpg"], ano: 2008, preco: 28800, km: "Consulte", cor: "Prata/Bege", cambio: "Manual", obs: "Completo", destaque: "Sedan" },
+      {
+        modelo: "Ford Fiesta Hatch 1.0 Flex",
+        fotos: [
+          "img/fiesta-1.jpg",
+          "img/fiesta-2.jpg",
+          "img/fiesta-3.jpg",
+          "img/fiesta-4.jpg",
+          "img/fiesta-5.jpg",
+          "img/fiesta-6.jpg",
+          "img/fiesta-7.jpg",
+          "img/fiesta-8.jpg",
+          "img/fiesta-9.jpg"
+        ],
+        ano: 2008,
+        preco: 26500,
+        km: "150.000 km",
+        cor: "Azul",
+        cambio: "Manual",
+        obs: "Completo, novíssimo, 9 fotos",
+        destaque: "Novidade"
+      },
+      { modelo: "Chevrolet Meriva 1.8 Flex", fotos: ["img/IMG-20261206-WA0057.jpg"], ano: 2006, preco: 26000, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Completo, espaçosa", destaque: "Família" },
+      { modelo: "Chevrolet Corsa Sedan", fotos: ["img/IMG-20261206-WA0050.jpg"], ano: 2005, preco: 25000, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica e ar-condicionado", destaque: "Ar + Dir" },
+      { modelo: "Fiat Palio ELX 1.3", fotos: ["img/IMG-20261206-WA0042.jpg"], ano: 2005, preco: 24500, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Direção hidráulica", destaque: "Econômico" },
+      { modelo: "VW Gol G4 1.0 Flex", fotos: ["img/IMG-20261206-WA0053.jpg"], ano: 2007, preco: 24000, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Vidro e trava, bem conservado", destaque: "Oportunidade" },
+      {
+        modelo: "Ford Ka 1.0 Flex",
+        fotos: [
+          "img/ka-1.jpg",
+          "img/ka-2.jpg",
+          "img/ka-3.jpg",
+          "img/ka-4.jpg",
+          "img/ka-5.jpg",
+          "img/ka-6.jpg",
+          "img/ka-7.jpg"
+        ],
+        ano: 2009,
+        preco: 23500,
+        km: "150.000 km",
+        cor: "Prata",
+        cambio: "Manual",
+        obs: "Completo, rodas de liga, engate",
+        destaque: "Novidade"
+      },
+      { modelo: "VW Gol 1.0 Gasolina", fotos: ["img/IMG-20261128-WA0024.jpg"], ano: 2000, preco: 15500, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Bem conservado, financia", destaque: "Entrada Baixa" }
     ];
+
+    // Atualiza contadores dinamicamente
+    document.getElementById('hero-total-estoque').innerText = `Ver Estoque Completo (${estoque.length})`;
+    document.getElementById('opt-todos').innerText = `Todos os Veículos (${estoque.length})`;
 
     const grid = document.getElementById('grid-veiculos');
     const selectSim = document.getElementById('sim-veiculo');
+    const indicesCard = {};
 
-    estoque.forEach((c, idx) => {
+    estoque.forEach((c) => {
       if (c.preco > 0) {
         const opt = document.createElement('option');
         opt.value = c.preco;
@@ -368,36 +436,116 @@
       }
     });
 
+    function mudarFotoCard(uid, delta) {
+      const c = estoque[uid];
+      if (!c || !c.fotos || c.fotos.length <= 1) return;
+      const total = c.fotos.length;
+      indicesCard[uid] = ((indicesCard[uid] || 0) + delta + total) % total;
+      const idx = indicesCard[uid];
+      const imgEl = document.getElementById(`card-img-${uid}`);
+      const cntEl = document.getElementById(`card-cnt-${uid}`);
+      if (imgEl) imgEl.src = c.fotos[idx];
+      if (cntEl) cntEl.innerText = `${idx + 1}/${total}`;
+      c.fotos.forEach((_, i) => {
+        const dot = document.getElementById(`card-dot-${uid}-${i}`);
+        if (dot) dot.className = `h-1.5 rounded-full transition-all ${i === idx ? 'w-4 bg-red-500' : 'w-1.5 bg-white/50'}`;
+      });
+    }
+
+    // Modal Galeria Tela Cheia
+    let modalCarroIdx = 0;
+    let modalFotoIdx = 0;
+
+    function abrirModalGaleria(uid) {
+      const c = estoque[uid];
+      if (!c || !c.fotos || !c.fotos.length) return;
+      modalCarroIdx = uid;
+      modalFotoIdx = indicesCard[uid] || 0;
+      document.getElementById('modal-gal-titulo').innerText = `${c.modelo} (${c.ano})`;
+      document.getElementById('modal-gal-sub').innerText = `${c.cor} • ${c.cambio} • ${c.km} • R$ ${c.preco.toLocaleString('pt-BR')}`;
+      const multi = c.fotos.length > 1;
+      document.getElementById('modal-gal-prev').style.display = multi ? 'flex' : 'none';
+      document.getElementById('modal-gal-next').style.display = multi ? 'flex' : 'none';
+      atualizarModalGaleria();
+      document.getElementById('modal-galeria').classList.remove('hidden');
+    }
+
+    function fecharModalGaleria() {
+      document.getElementById('modal-galeria').classList.add('hidden');
+    }
+
+    function navegarModalGaleria(delta) {
+      const c = estoque[modalCarroIdx];
+      if (!c) return;
+      const total = c.fotos.length;
+      modalFotoIdx = (modalFotoIdx + delta + total) % total;
+      atualizarModalGaleria();
+    }
+
+    function selecionarFotoModal(idx) {
+      modalFotoIdx = idx;
+      atualizarModalGaleria();
+    }
+
+    function atualizarModalGaleria() {
+      const c = estoque[modalCarroIdx];
+      document.getElementById('modal-gal-img').src = c.fotos[modalFotoIdx];
+      document.getElementById('modal-gal-contador').innerText = `Foto ${modalFotoIdx + 1} de ${c.fotos.length}`;
+      const thumbs = document.getElementById('modal-gal-thumbs');
+      thumbs.innerHTML = c.fotos.map((src, i) => `
+        <button type="button" onclick="selecionarFotoModal(${i})" class="shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition cursor-pointer ${i === modalFotoIdx ? 'border-red-500 scale-105' : 'border-zinc-700 opacity-60 hover:opacity-100'}">
+          <img src="${src}" alt="Miniatura ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
     function renderEstoque() {
       const termo = document.getElementById('busca-carro').value.toLowerCase();
       const cat = document.getElementById('filtro-categoria').value;
       grid.innerHTML = '';
 
-      const filtrados = estoque.filter(c => {
+      estoque.forEach((c, uid) => {
         const matchTexto = `${c.modelo} ${c.ano} ${c.obs} ${c.cor}`.toLowerCase().includes(termo);
-        if (!matchTexto) return false;
-        if (cat === 'ate30') return c.preco > 0 && c.preco <= 30000;
-        if (cat === 'acima30') return c.preco > 30000;
-        if (cat === 'automatico') return c.cambio === 'Automático';
-        return true;
-      });
+        if (!matchTexto) return;
+        if (cat === 'ate30' && !(c.preco > 0 && c.preco <= 30000)) return;
+        if (cat === 'acima30' && !(c.preco > 30000)) return;
+        if (cat === 'automatico' && c.cambio !== 'Automático') return;
 
-      filtrados.forEach(c => {
+        const fotos = c.fotos || (c.img ? [c.img] : []);
+        const idxAtual = indicesCard[uid] || 0;
+        const temMulti = fotos.length > 1;
         const precoFmt = c.preco > 0 ? `R$ ${c.preco.toLocaleString('pt-BR')}` : 'Consulte o Valor';
         const msgWpp = encodeURIComponent(`Olá! Vi o *${c.modelo} (${c.ano})* no site da Rio Pardo Veículos e gostaria de mais informações.`);
+
         const card = document.createElement('div');
         card.className = "bg-zinc-900 border border-zinc-800 hover:border-red-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition shadow-lg group";
         card.innerHTML = `
           <div>
-            <div class="relative h-52 bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
-              ${c.img ? `<img src="${c.img}" alt="${c.modelo}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
-              <div class="${c.img ? 'hidden' : 'flex'} flex-col items-center justify-center p-5 text-center">
+            <div class="relative h-56 bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
+              ${fotos.length ? `<img id="card-img-${uid}" src="${fotos[idxAtual]}" alt="${c.modelo}" onclick="abrirModalGaleria(${uid})" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
+              <div class="${fotos.length ? 'hidden' : 'flex'} flex-col items-center justify-center p-5 text-center">
                 <i class="fa-solid fa-car text-4xl text-zinc-600 mb-2"></i>
                 <span class="text-xs text-zinc-400">Foto em atualização</span>
               </div>
+
+              ${temMulti ? `
+                <button type="button" onclick="event.stopPropagation();mudarFotoCard(${uid},-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center shadow transition cursor-pointer" title="Foto anterior">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button type="button" onclick="event.stopPropagation();mudarFotoCard(${uid},1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center shadow transition cursor-pointer" title="Próxima foto">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <span id="card-cnt-${uid}" onclick="abrirModalGaleria(${uid})" class="absolute bottom-9 right-2.5 bg-zinc-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15 cursor-pointer">
+                  <i class="fa-regular fa-images mr-1 text-red-400"></i>${idxAtual + 1}/${fotos.length}
+                </span>
+                <div class="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-1">
+                  ${fotos.map((_, i) => `<span id="card-dot-${uid}-${i}" class="h-1.5 rounded-full transition-all ${i === idxAtual ? 'w-4 bg-red-500' : 'w-1.5 bg-white/50'}"></span>`).join('')}
+                </div>
+              ` : ''}
+
               <span class="absolute top-3 left-3 bg-red-600/95 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">${c.destaque}</span>
               <span class="absolute top-3 right-3 bg-zinc-950/90 backdrop-blur-sm text-zinc-200 text-xs font-bold px-2.5 py-1 rounded-lg border border-zinc-700 shadow">${c.ano}</span>
-              <span class="absolute bottom-2.5 left-3 bg-zinc-950/85 backdrop-blur-sm text-zinc-200 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-zinc-800">${c.cor} • ${c.cambio} • ${c.km}</span>
+              <span class="absolute bottom-2 left-3 bg-zinc-950/85 backdrop-blur-sm text-zinc-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-md border border-zinc-800">${c.cor} • ${c.cambio} • ${c.km}</span>
             </div>
             <div class="p-5">
               <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">${c.modelo}</h3>
@@ -428,7 +576,7 @@
       const valor = parseFloat(document.getElementById('sim-valor').value) || 0;
       const entrada = parseFloat(document.getElementById('sim-entrada').value) || 0;
       const financiado = Math.max(valor - entrada, 0);
-      const taxa = 0.0189; // taxa média estimada 1.89% a.m.
+      const taxa = 0.0189;
       const parcela = financiado > 0 ? (financiado * taxa) / (1 - Math.pow(1 + taxa, -mesesSelecionados)) : 0;
       document.getElementById('sim-meses-label').innerText = mesesSelecionados;
       document.getElementById('sim-resultado').innerText = `R$ ${parcela.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mês*`;
@@ -473,9 +621,15 @@
       window.open(`https://wa.me/5514996391881?text=${msg}`, '_blank');
     }
 
-    // Blindagem anti-cópia
+    // Teclas de atalho na galeria e blindagem anti-cópia
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => {
+      const modalAberto = !document.getElementById('modal-galeria').classList.contains('hidden');
+      if (modalAberto) {
+        if (e.key === 'Escape') fecharModalGaleria();
+        if (e.key === 'ArrowLeft') navegarModalGaleria(-1);
+        if (e.key === 'ArrowRight') navegarModalGaleria(1);
+      }
       if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','i','j','c'].includes(e.key)) || (e.ctrlKey && ['u','U','s','S','c','C'].includes(e.key) && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName))) {
         e.preventDefault();
       }
