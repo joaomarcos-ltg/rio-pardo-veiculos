@@ -344,4 +344,577 @@
   </div>
 
   <!-- Botões Circulares de Navegação Rápida -->
-  <div class="fixed bottom-5 left-5 z-40
+  <div class="fixed bottom-5 left-5 z-40 flex flex-col gap-2">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir para o topo" class="w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 shadow-lg flex items-center justify-center transition cursor-pointer">
+      <i class="fa-solid fa-arrow-up text-xs"></i>
+    </button>
+    <button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Ir para o rodapé" class="w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white border border-zinc-700 shadow-lg flex items-center justify-center transition cursor-pointer">
+      <i class="fa-solid fa-arrow-down text-xs"></i>
+    </button>
+  </div>
+
+  <!-- Banner LGPD -->
+  <div id="rp-lgpd" class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-zinc-900/95 backdrop-blur-md border border-zinc-700 border-l-4 border-l-red-500 text-zinc-200 p-4 rounded-xl shadow-2xl">
+    <div class="text-xs leading-relaxed">
+      <strong id="lgpd-titulo" class="text-white block mb-1">Privacidade & Transparência (LGPD)</strong>
+      <span id="lgpd-texto">Utilizamos apenas recursos essenciais para melhorar sua navegação e facilitar o atendimento via WhatsApp.</span>
+      <div class="mt-3 flex justify-end">
+        <button id="lgpd-btn" onclick="localStorage.setItem('rp_lgpd_ok','1');document.getElementById('rp-lgpd').classList.add('hidden')" class="bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-1.5 rounded-lg transition cursor-pointer">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (!localStorage.getItem('rp_lgpd_ok')) {
+      document.getElementById('rp-lgpd').classList.remove('hidden');
+    }
+
+    let idiomaAtual = 'pt';
+
+    const estoque = [
+      { modelo: "Hyundai HB20 1.0 Flex", fotos: ["img/IMG-20261206-WA0061.jpg"], ano: 2018, preco: 55000, km: "61.000 km", cor: "Branco", cambio: "Manual", obs: "Completo, novíssimo", destaque: "Destaque" },
+      { modelo: "Ford EcoSport 1.6 Flex", fotos: ["img/IMG-20261206-WA0056.jpg"], ano: 2011, preco: 44500, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo, top", destaque: "SUV" },
+      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2011, fotos: ["img/IMG-20261206-WA0044.jpg"], preco: 34900, km: "157.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
+      { modelo: "VW Gol G5 1.6 Power Flex", ano: 2010, fotos: ["img/IMG-20261206-WA0062.jpg"], preco: 33900, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "1.6 Power" },
+      { modelo: "Ford EcoSport XLS 1.6 Flex", fotos: ["img/IMG-20261206-WA0059.jpg"], ano: 2007, preco: 31000, km: "158.000 km", cor: "Prata", cambio: "Manual", obs: "Completo", destaque: "SUV" },
+      { modelo: "Chevrolet Vectra Elite 2.0 Flex", fotos: ["img/IMG-20261206-WA0046.jpg", "img/vectra-2.jpeg"], ano: 2006, preco: 32500, km: "150.000 km", cor: "Prata", cambio: "Automático", obs: "Completo, teto solar, banco em couro", destaque: "Teto Solar" },
+      { modelo: "Chevrolet Prisma 1.4 Flex", fotos: ["img/IMG-20261206-WA0055.jpg"], ano: 2009, preco: 30000, km: "136.000 km", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica", destaque: "Sedan" },
+      { modelo: "VW Fox 1.6 Flex", fotos: ["img/IMG-20261206-WA0043.jpg"], ano: 2010, preco: 29900, km: "190.000 km", cor: "Preto", cambio: "Manual", obs: "Completo", destaque: "Completo" },
+      { modelo: "Ford Fiesta Sedan 1.6 Flex", fotos: ["img/IMG-20261206-WA0049.jpg"], ano: 2008, preco: 28800, km: "Consulte", cor: "Prata/Bege", cambio: "Manual", obs: "Completo", destaque: "Sedan" },
+      {
+        modelo: "Ford Fiesta Hatch 1.0 Flex",
+        fotos: [
+          "img/fiesta-1.jpg",
+          "img/fiesta-2.jpg",
+          "img/fiesta-3.jpg",
+          "img/fiesta-4.jpg",
+          "img/fiesta-5.jpg",
+          "img/fiesta-6.jpg",
+          "img/fiesta-7.jpg",
+          "img/fiesta-8.jpg",
+          "img/fiesta-9.jpg"
+        ],
+        ano: 2008,
+        preco: 26500,
+        km: "150.000 km",
+        cor: "Azul",
+        cambio: "Manual",
+        obs: "Completo, novíssimo",
+        destaque: "Novidade"
+      },
+      { modelo: "Chevrolet Meriva 1.8 Flex", fotos: ["img/IMG-20261206-WA0057.jpg"], ano: 2006, preco: 26000, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Completo, espaçosa", destaque: "Família" },
+      { modelo: "Chevrolet Corsa Sedan", fotos: ["img/IMG-20261206-WA0050.jpg"], ano: 2005, preco: 25000, km: "Consulte", cor: "Prata", cambio: "Manual", obs: "Direção hidráulica e ar-condicionado", destaque: "Ar + Dir" },
+      { modelo: "Fiat Palio ELX 1.3", fotos: ["img/IMG-20261206-WA0042.jpg"], ano: 2005, preco: 24500, km: "Consulte", cor: "Preto", cambio: "Manual", obs: "Direção hidráulica", destaque: "Econômico" },
+      { modelo: "VW Gol G4 1.0 Flex", fotos: ["img/IMG-20261206-WA0053.jpg"], ano: 2007, preco: 24000, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Vidro e trava, bem conservado", destaque: "Oportunidade" },
+      {
+        modelo: "Ford Ka 1.0 Flex",
+        fotos: [
+          "img/ka-1.jpg",
+          "img/ka-2.jpg",
+          "img/ka-3.jpg",
+          "img/ka-4.jpg",
+          "img/ka-5.jpg",
+          "img/ka-6.jpg",
+          "img/ka-7.jpg"
+        ],
+        ano: 2009,
+        preco: 23500,
+        km: "150.000 km",
+        cor: "Prata",
+        cambio: "Manual",
+        obs: "Completo, rodas de liga, engate",
+        destaque: "Novidade"
+      },
+      { modelo: "VW Gol 1.0 Gasolina", fotos: ["img/IMG-20261128-WA0024.jpg"], ano: 2000, preco: 14000, km: "Consulte", cor: "Branco", cambio: "Manual", obs: "Bem conservado, financia", destaque: "Entrada Baixa" }
+    ];
+
+    const grid = document.getElementById('grid-veiculos');
+    const selectSim = document.getElementById('sim-veiculo');
+    const indicesCard = {};
+
+    estoque.forEach((c) => {
+      if (c.preco > 0) {
+        const opt = document.createElement('option');
+        opt.value = c.preco;
+        opt.textContent = `${c.modelo} (${c.ano}) - R$ ${c.preco.toLocaleString('pt-BR')}`;
+        selectSim.appendChild(opt);
+      }
+    });
+
+    const traducoes = {
+      pt: {
+        topHorario: '<i class="fa-regular fa-clock mr-1"></i> Seg a Sex: 08h às 18h | Sáb: 08h às 12h',
+        slogan: 'Sua história começa aqui',
+        navEstoque: 'Estoque',
+        navSimulador: 'Simular Financiamento',
+        navTroca: 'Avalie seu Usado',
+        navSobre: 'A Loja',
+        navLoc: 'Como Chegar',
+        navCartao: '<i class="fa-solid fa-id-card"></i> Cartão Digital',
+        vendedor: 'Falar com Vendedor',
+        heroBadge: '<i class="fa-solid fa-shield-check"></i> COMPRA • VENDA • TROCA • FINANCIAMENTO FACILITADO',
+        heroH1: 'O carro certo para você sair dirigindo <span class="text-red-500">hoje mesmo.</span>',
+        heroP: 'Tradição, procedência e negociação transparente em <strong>Santa Cruz do Rio Pardo</strong>. Veículos revisados, aceitamos seu usado na troca e aprovamos seu financiamento com agilidade.',
+        heroVerEstoque: `Ver Estoque Completo (${estoque.length})`,
+        heroSimular: '<i class="fa-solid fa-calculator text-red-400"></i> Simular Parcelas',
+        atendTag: 'Atendimento Direto',
+        atendTitulo: 'Fale direto com quem decide',
+        alemaoCargo: 'Alemão — Consultor de Vendas',
+        alemaoSub: '(14) 99639-1881 • Vendas, Trocas e Financiamento',
+        cartaoDigital: '<i class="fa-solid fa-id-card text-red-400"></i> Cartão Digital',
+        seloFinancia: 'Financia Fácil',
+        seloTroca: 'Aceita Troca',
+        seloProcedencia: 'Procedência',
+        estoqueTag: 'Showroom Digital',
+        estoqueTitulo: 'Estoque Disponível',
+        estoqueSub: 'Clique nas setas ou na foto de cada veículo para ampliar a galeria completa.',
+        buscaPlaceholder: 'Buscar modelo, ano ou marca...',
+        optTodos: `Todos os Veículos (${estoque.length})`,
+        optAte30: 'Até R$ 30.000',
+        optAcima30: 'Acima de R$ 30.000',
+        optAuto: 'Câmbio Automático',
+        cardVista: 'À vista ou financiado',
+        cardInteresse: 'Tenho Interesse',
+        cardAuto: 'Automático',
+        simTag: 'Crédito Rápido',
+        simTitulo: 'Simulador de Financiamento',
+        simSub: 'Faça uma simulação rápida e envie direto para aprovarmos sua ficha pelo WhatsApp.',
+        lblSimVeiculo: 'Escolha o veículo ou informe o valor (R$)',
+        lblSimValor: 'Valor do Veículo (R$)',
+        lblSimEntrada: 'Entrada (R$)',
+        lblSimPrazo: 'Prazo desejado',
+        lblParcelaEst: 'Parcela estimada',
+        lblSimAviso: '*Sujeito à análise de crédito e score bancário.',
+        btnEnviarSim: '<i class="fa-brands fa-whatsapp text-lg"></i> Enviar Simulação no WhatsApp',
+        trocaTag: 'Troca com Troco',
+        trocaTitulo: 'Avalie seu Carro na Troca',
+        trocaSub: 'Quer dar o seu veículo atual como parte do pagamento? Preencha abaixo que avaliamos na hora.',
+        lblTrocaNome: 'Seu Nome',
+        lblTrocaModelo: 'Seu Carro (Modelo/Motor)',
+        lblTrocaAno: 'Ano / KM aproximada',
+        lblTrocaInteresse: 'Carro da loja que você tem interesse',
+        btnEnviarTroca: '<i class="fa-brands fa-whatsapp text-lg"></i> Solicitar Avaliação pelo WhatsApp',
+        sobreDesc: 'Localizada no coração de Santa Cruz do Rio Pardo, a <strong>Rio Pardo Veículos</strong> atua com décadas de experiência no mercado automotivo regional, oferecendo seminovos selecionados, negociação justa na troca e parcerias com as principais financeiras.',
+        sobreEnd: '<i class="fa-solid fa-location-dot text-red-500 w-5"></i> <strong>Endereço:</strong> Av. Tiradentes, 825 - Centro, CEP 18900-000',
+        sobreHor: '<i class="fa-regular fa-clock text-red-500 w-5"></i> <strong>Horário:</strong> Segunda a Sexta das 08h às 18h | Sábado das 08h às 12h',
+        sobreTel: '<i class="fa-solid fa-phone text-red-500 w-5"></i> <strong>Fixo:</strong> (14) 3372-1161 | <strong>WhatsApp:</strong> (14) 99639-1881',
+        btnMaps: '<i class="fa-solid fa-diamond-turn-right text-red-600"></i> Abrir Rota no Google Maps',
+        btnCartaoSobre: '<i class="fa-solid fa-id-card"></i> Cartão Digital do Consultor',
+        footerDev: 'Desenvolvido por <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white font-semibold">Legião Técnica Group</a>',
+        lgpdTitulo: 'Privacidade & Transparência (LGPD)',
+        lgpdTexto: 'Utilizamos apenas recursos essenciais para melhorar sua navegação e facilitar o atendimento via WhatsApp.',
+        lgpdBtn: 'Entendi',
+        mesLabel: '/mês*'
+      },
+      en: {
+        topHorario: '<i class="fa-regular fa-clock mr-1"></i> Mon–Fri: 8am to 6pm | Sat: 8am to 12pm',
+        slogan: 'Your story starts here',
+        navEstoque: 'Inventory',
+        navSimulador: 'Financing Calculator',
+        navTroca: 'Trade-In Value',
+        navSobre: 'About Us',
+        navLoc: 'Directions',
+        navCartao: '<i class="fa-solid fa-id-card"></i> Digital Card',
+        vendedor: 'Talk to Sales',
+        heroBadge: '<i class="fa-solid fa-shield-check"></i> BUY • SELL • TRADE-IN • EASY FINANCING',
+        heroH1: 'The right car for you to drive away <span class="text-red-500">today.</span>',
+        heroP: 'Tradition, verified history, and transparent deals in <strong>Santa Cruz do Rio Pardo</strong>. Inspected vehicles, trade-ins accepted, and fast financing approval.',
+        heroVerEstoque: `View Full Inventory (${estoque.length})`,
+        heroSimular: '<i class="fa-solid fa-calculator text-red-400"></i> Estimate Payments',
+        atendTag: 'Direct Sales Desk',
+        atendTitulo: 'Speak directly with the decision maker',
+        alemaoCargo: 'Alemão — Sales Consultant',
+        alemaoSub: '(14) 99639-1881 • Sales, Trade-Ins & Financing',
+        cartaoDigital: '<i class="fa-solid fa-id-card text-red-400"></i> Digital Card',
+        seloFinancia: 'Easy Credit',
+        seloTroca: 'Trade-Ins OK',
+        seloProcedencia: 'Verified History',
+        estoqueTag: 'Digital Showroom',
+        estoqueTitulo: 'Available Inventory',
+        estoqueSub: 'Click the arrows or photo on any vehicle to view the full gallery.',
+        buscaPlaceholder: 'Search model, year, or brand...',
+        optTodos: `All Vehicles (${estoque.length})`,
+        optAte30: 'Up to R$ 30,000',
+        optAcima30: 'Over R$ 30,000',
+        optAuto: 'Automatic Transmission',
+        cardVista: 'Cash or financed',
+        cardInteresse: 'I’m Interested',
+        cardAuto: 'Automatic',
+        simTag: 'Fast Credit',
+        simTitulo: 'Financing Calculator',
+        simSub: 'Run a quick estimate and send it straight to our WhatsApp for credit pre-approval.',
+        lblSimVeiculo: 'Select a vehicle or enter amount (R$)',
+        lblSimValor: 'Vehicle Price (R$)',
+        lblSimEntrada: 'Down Payment (R$)',
+        lblSimPrazo: 'Preferred Term',
+        lblParcelaEst: 'Estimated payment',
+        lblSimAviso: '*Subject to credit review and bank approval.',
+        btnEnviarSim: '<i class="fa-brands fa-whatsapp text-lg"></i> Send Estimate via WhatsApp',
+        trocaTag: 'Trade-In Appraisal',
+        trocaTitulo: 'Value Your Trade-In',
+        trocaSub: 'Want to use your current car toward your next one? Fill in the details for an instant appraisal.',
+        lblTrocaNome: 'Your Name',
+        lblTrocaModelo: 'Your Car (Model/Engine)',
+        lblTrocaAno: 'Year / Approx. Mileage',
+        lblTrocaInteresse: 'Store vehicle you are interested in',
+        btnEnviarTroca: '<i class="fa-brands fa-whatsapp text-lg"></i> Request Appraisal via WhatsApp',
+        sobreDesc: 'Located in the heart of Santa Cruz do Rio Pardo, <strong>Rio Pardo Veículos</strong> brings decades of regional automotive experience, offering hand-picked pre-owned cars, fair trade-in valuations, and partnerships with top lenders.',
+        sobreEnd: '<i class="fa-solid fa-location-dot text-red-500 w-5"></i> <strong>Address:</strong> Av. Tiradentes, 825 - Centro, ZIP 18900-000',
+        sobreHor: '<i class="fa-regular fa-clock text-red-500 w-5"></i> <strong>Hours:</strong> Monday to Friday 8am–6pm | Saturday 8am–12pm',
+        sobreTel: '<i class="fa-solid fa-phone text-red-500 w-5"></i> <strong>Landline:</strong> (14) 3372-1161 | <strong>WhatsApp:</strong> (14) 99639-1881',
+        btnMaps: '<i class="fa-solid fa-diamond-turn-right text-red-600"></i> Open Route in Google Maps',
+        btnCartaoSobre: '<i class="fa-solid fa-id-card"></i> Consultant Digital Card',
+        footerDev: 'Developed by <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white font-semibold">Legião Técnica Group</a>',
+        lgpdTitulo: 'Privacy & Transparency (LGPD)',
+        lgpdTexto: 'We only use essential resources to improve your browsing experience and streamline WhatsApp support.',
+        lgpdBtn: 'Got it',
+        mesLabel: '/mo*'
+      },
+      es: {
+        topHorario: '<i class="fa-regular fa-clock mr-1"></i> Lun a Vie: 08h a 18h | Sáb: 08h a 12h',
+        slogan: 'Tu historia comienza aquí',
+        navEstoque: 'Inventario',
+        navSimulador: 'Simular Financiamiento',
+        navTroca: 'Cotiza tu Usado',
+        navSobre: 'La Agencia',
+        navLoc: 'Cómo Llegar',
+        navCartao: '<i class="fa-solid fa-id-card"></i> Tarjeta Digital',
+        vendedor: 'Hablar con Vendedor',
+        heroBadge: '<i class="fa-solid fa-shield-check"></i> COMPRA • VENTA • PERMUTA • FINANCIAMIENTO ÁGIL',
+        heroH1: 'El auto ideal para salir manejando <span class="text-red-500">hoy mismo.</span>',
+        heroP: 'Tradición, procedencia y negociación transparente en <strong>Santa Cruz do Rio Pardo</strong>. Vehículos revisados, aceptamos tu usado en parte de pago y financiamiento ágil.',
+        heroVerEstoque: `Ver Inventario Completo (${estoque.length})`,
+        heroSimular: '<i class="fa-solid fa-calculator text-red-400"></i> Simular Cuotas',
+        atendTag: 'Atención Directa',
+        atendTitulo: 'Habla directo con quien decide',
+        alemaoCargo: 'Alemão — Asesor de Ventas',
+        alemaoSub: '(14) 99639-1881 • Ventas, Permutas y Financiamiento',
+        cartaoDigital: '<i class="fa-solid fa-id-card text-red-400"></i> Tarjeta Digital',
+        seloFinancia: 'Crédito Ágil',
+        seloTroca: 'Acepta Usado',
+        seloProcedencia: 'Procedencia',
+        estoqueTag: 'Showroom Digital',
+        estoqueTitulo: 'Inventario Disponible',
+        estoqueSub: 'Haz clic en las flechas o en la foto de cada vehículo para ampliar la galería.',
+        buscaPlaceholder: 'Buscar modelo, año o marca...',
+        optTodos: `Todos los Vehículos (${estoque.length})`,
+        optAte30: 'Hasta R$ 30.000',
+        optAcima30: 'Más de R$ 30.000',
+        optAuto: 'Caja Automática',
+        cardVista: 'Al contado o financiado',
+        cardInteresse: 'Me Interesa',
+        cardAuto: 'Automático',
+        simTag: 'Crédito Rápido',
+        simTitulo: 'Simulador de Financiamiento',
+        simSub: 'Haz una simulación rápida y envíala directo a nuestro WhatsApp para aprobar tu crédito.',
+        lblSimVeiculo: 'Elige el vehículo o ingresa el valor (R$)',
+        lblSimValor: 'Valor del Vehículo (R$)',
+        lblSimEntrada: 'Anticipo / Entrada (R$)',
+        lblSimPrazo: 'Plazo deseado',
+        lblParcelaEst: 'Cuota estimada',
+        lblSimAviso: '*Sujeto a evaluación crediticia y aprobación bancaria.',
+        btnEnviarSim: '<i class="fa-brands fa-whatsapp text-lg"></i> Enviar Simulación por WhatsApp',
+        trocaTag: 'Toma de Usados',
+        trocaTitulo: 'Cotiza tu Auto en Parte de Pago',
+        trocaSub: '¿Quieres entregar tu vehículo actual como parte de pago? Completa los datos y lo cotizamos al instante.',
+        lblTrocaNome: 'Tu Nombre',
+        lblTrocaModelo: 'Tu Auto (Modelo/Motor)',
+        lblTrocaAno: 'Año / KM aproximado',
+        lblTrocaInteresse: 'Auto de la agencia que te interesa',
+        btnEnviarTroca: '<i class="fa-brands fa-whatsapp text-lg"></i> Solicitar Cotización por WhatsApp',
+        sobreDesc: 'Ubicada en el corazón de Santa Cruz do Rio Pardo, <strong>Rio Pardo Veículos</strong> cuenta con décadas de experiencia en el mercado automotor regional, ofreciendo seminuevos seleccionados, toma justa de usados y alianzas con las principales financieras.',
+        sobreEnd: '<i class="fa-solid fa-location-dot text-red-500 w-5"></i> <strong>Dirección:</strong> Av. Tiradentes, 825 - Centro, CP 18900-000',
+        sobreHor: '<i class="fa-regular fa-clock text-red-500 w-5"></i> <strong>Horario:</strong> Lunes a Viernes de 08h a 18h | Sábado de 08h a 12h',
+        sobreTel: '<i class="fa-solid fa-phone text-red-500 w-5"></i> <strong>Fijo:</strong> (14) 3372-1161 | <strong>WhatsApp:</strong> (14) 99639-1881',
+        btnMaps: '<i class="fa-solid fa-diamond-turn-right text-red-600"></i> Abrir Ruta en Google Maps',
+        btnCartaoSobre: '<i class="fa-solid fa-id-card"></i> Tarjeta Digital del Asesor',
+        footerDev: 'Desarrollado por <a href="https://www.legiaotecnica.com.br" target="_blank" rel="noopener" class="text-zinc-300 hover:text-white font-semibold">Legião Técnica Group</a>',
+        lgpdTitulo: 'Privacidad y Transparencia (LGPD)',
+        lgpdTexto: 'Utilizamos solo recursos esenciales para mejorar tu navegación y facilitar la atención por WhatsApp.',
+        lgpdBtn: 'Entendido',
+        mesLabel: '/mes*'
+      }
+    };
+
+    function mudarIdioma(lang) {
+      idiomaAtual = traducoes[lang] ? lang : 'pt';
+      const t = traducoes[idiomaAtual];
+      document.documentElement.lang = idiomaAtual === 'pt' ? 'pt-BR' : idiomaAtual;
+
+      ['pt', 'en', 'es'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (btn) btn.className = l === idiomaAtual
+          ? "px-2 py-1 rounded-lg bg-red-600 text-white transition cursor-pointer"
+          : "px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer";
+      });
+
+      document.getElementById('top-horario').innerHTML = t.topHorario;
+      document.getElementById('brand-slogan').innerText = t.slogan;
+      document.getElementById('nav-estoque').innerText = t.navEstoque;
+      document.getElementById('nav-simulador').innerText = t.navSimulador;
+      document.getElementById('nav-troca').innerText = t.navTroca;
+      document.getElementById('nav-sobre').innerText = t.navSobre;
+      document.getElementById('nav-localizacao').innerText = t.navLoc;
+      document.getElementById('nav-cartao').innerHTML = t.navCartao;
+      document.getElementById('txt-btn-vendedor').innerText = t.vendedor;
+      document.getElementById('hero-badge').innerHTML = t.heroBadge;
+      document.getElementById('hero-h1').innerHTML = t.heroH1;
+      document.getElementById('hero-p').innerHTML = t.heroP;
+      document.getElementById('hero-total-estoque').innerText = t.heroVerEstoque;
+      document.getElementById('hero-btn-simular').innerHTML = t.heroSimular;
+      document.getElementById('card-atend-tag').innerText = t.atendTag;
+      document.getElementById('card-atend-titulo').innerText = t.atendTitulo;
+      document.getElementById('alemao-cargo').innerText = t.alemaoCargo;
+      document.getElementById('alemao-sub').innerText = t.alemaoSub;
+      document.getElementById('btn-cartao-digital').innerHTML = t.cartaoDigital;
+      document.getElementById('selo-financia').innerText = t.seloFinancia;
+      document.getElementById('selo-troca').innerText = t.seloTroca;
+      document.getElementById('selo-procedencia').innerText = t.seloProcedencia;
+      document.getElementById('estoque-tag').innerText = t.estoqueTag;
+      document.getElementById('estoque-titulo').innerText = t.estoqueTitulo;
+      document.getElementById('estoque-sub').innerText = t.estoqueSub;
+      document.getElementById('busca-carro').placeholder = t.buscaPlaceholder;
+      document.getElementById('opt-todos').innerText = t.optTodos;
+      document.getElementById('opt-ate30').innerText = t.optAte30;
+      document.getElementById('opt-acima30').innerText = t.optAcima30;
+      document.getElementById('opt-auto').innerText = t.optAuto;
+      document.getElementById('sim-tag').innerText = t.simTag;
+      document.getElementById('sim-titulo').innerText = t.simTitulo;
+      document.getElementById('sim-sub').innerText = t.simSub;
+      document.getElementById('lbl-sim-veiculo').innerText = t.lblSimVeiculo;
+      document.getElementById('lbl-sim-valor').innerText = t.lblSimValor;
+      document.getElementById('lbl-sim-entrada').innerText = t.lblSimEntrada;
+      document.getElementById('lbl-sim-prazo').innerText = t.lblSimPrazo;
+      document.getElementById('lbl-parcela-est').innerText = t.lblParcelaEst;
+      document.getElementById('lbl-sim-aviso').innerText = t.lblSimAviso;
+      document.getElementById('btn-enviar-sim').innerHTML = t.btnEnviarSim;
+      document.getElementById('troca-tag').innerText = t.trocaTag;
+      document.getElementById('troca-titulo').innerText = t.trocaTitulo;
+      document.getElementById('troca-sub').innerText = t.trocaSub;
+      document.getElementById('lbl-troca-nome').innerText = t.lblTrocaNome;
+      document.getElementById('lbl-troca-modelo').innerText = t.lblTrocaModelo;
+      document.getElementById('lbl-troca-ano').innerText = t.lblTrocaAno;
+      document.getElementById('lbl-troca-interesse').innerText = t.lblTrocaInteresse;
+      document.getElementById('btn-enviar-troca').innerHTML = t.btnEnviarTroca;
+      document.getElementById('sobre-desc').innerHTML = t.sobreDesc;
+      document.getElementById('sobre-end').innerHTML = t.sobreEnd;
+      document.getElementById('sobre-hor').innerHTML = t.sobreHor;
+      document.getElementById('sobre-tel').innerHTML = t.sobreTel;
+      document.getElementById('btn-maps').innerHTML = t.btnMaps;
+      document.getElementById('btn-cartao-sobre').innerHTML = t.btnCartaoSobre;
+      document.getElementById('footer-dev').innerHTML = t.footerDev;
+      document.getElementById('lgpd-titulo').innerText = t.lgpdTitulo;
+      document.getElementById('lgpd-texto').innerText = t.lgpdTexto;
+      document.getElementById('lgpd-btn').innerText = t.lgpdBtn;
+
+      renderEstoque();
+      calcularParcela();
+    }
+
+    function mudarFotoCard(uid, delta) {
+      const c = estoque[uid];
+      if (!c || !c.fotos || c.fotos.length <= 1) return;
+      const total = c.fotos.length;
+      indicesCard[uid] = ((indicesCard[uid] || 0) + delta + total) % total;
+      const idx = indicesCard[uid];
+      const imgEl = document.getElementById(`card-img-${uid}`);
+      const cntEl = document.getElementById(`card-cnt-${uid}`);
+      if (imgEl) imgEl.src = c.fotos[idx];
+      if (cntEl) cntEl.innerText = `${idx + 1}/${total}`;
+      c.fotos.forEach((_, i) => {
+        const dot = document.getElementById(`card-dot-${uid}-${i}`);
+        if (dot) dot.className = `h-1.5 rounded-full transition-all ${i === idx ? 'w-4 bg-red-500' : 'w-1.5 bg-white/50'}`;
+      });
+    }
+
+    // Modal Galeria Tela Cheia
+    let modalCarroIdx = 0;
+    let modalFotoIdx = 0;
+
+    function abrirModalGaleria(uid) {
+      const c = estoque[uid];
+      if (!c || !c.fotos || !c.fotos.length) return;
+      modalCarroIdx = uid;
+      modalFotoIdx = indicesCard[uid] || 0;
+      document.getElementById('modal-gal-titulo').innerText = `${c.modelo} (${c.ano})`;
+      document.getElementById('modal-gal-sub').innerText = `${c.cor} • ${c.cambio} • ${c.km} • R$ ${c.preco.toLocaleString('pt-BR')}`;
+      const multi = c.fotos.length > 1;
+      document.getElementById('modal-gal-prev').style.display = multi ? 'flex' : 'none';
+      document.getElementById('modal-gal-next').style.display = multi ? 'flex' : 'none';
+      atualizarModalGaleria();
+      document.getElementById('modal-galeria').classList.remove('hidden');
+    }
+
+    function fecharModalGaleria() {
+      document.getElementById('modal-galeria').classList.add('hidden');
+    }
+
+    function navegarModalGaleria(delta) {
+      const c = estoque[modalCarroIdx];
+      if (!c) return;
+      const total = c.fotos.length;
+      modalFotoIdx = (modalFotoIdx + delta + total) % total;
+      atualizarModalGaleria();
+    }
+
+    function selecionarFotoModal(idx) {
+      modalFotoIdx = idx;
+      atualizarModalGaleria();
+    }
+
+    function atualizarModalGaleria() {
+      const c = estoque[modalCarroIdx];
+      document.getElementById('modal-gal-img').src = c.fotos[modalFotoIdx];
+      document.getElementById('modal-gal-contador').innerText = `${modalFotoIdx + 1} / ${c.fotos.length}`;
+      const thumbs = document.getElementById('modal-gal-thumbs');
+      thumbs.innerHTML = c.fotos.map((src, i) => `
+        <button type="button" onclick="selecionarFotoModal(${i})" class="shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition cursor-pointer ${i === modalFotoIdx ? 'border-red-500 scale-105' : 'border-zinc-700 opacity-60 hover:opacity-100'}">
+          <img src="${src}" alt="Thumb ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function renderEstoque() {
+      const t = traducoes[idiomaAtual];
+      const termo = document.getElementById('busca-carro').value.toLowerCase();
+      const cat = document.getElementById('filtro-categoria').value;
+      grid.innerHTML = '';
+
+      estoque.forEach((c, uid) => {
+        const matchTexto = `${c.modelo} ${c.ano} ${c.obs} ${c.cor}`.toLowerCase().includes(termo);
+        if (!matchTexto) return;
+        if (cat === 'ate30' && !(c.preco > 0 && c.preco <= 30000)) return;
+        if (cat === 'acima30' && !(c.preco > 30000)) return;
+        if (cat === 'automatico' && c.cambio !== 'Automático') return;
+
+        const fotos = c.fotos || (c.img ? [c.img] : []);
+        const idxAtual = indicesCard[uid] || 0;
+        const temMulti = fotos.length > 1;
+        const precoFmt = c.preco > 0 ? `R$ ${c.preco.toLocaleString('pt-BR')}` : 'Consulte';
+        const cambioLabel = c.cambio === 'Automático' ? t.cardAuto : 'Manual';
+        const msgWpp = encodeURIComponent(`Olá Alemão! Vi o *${c.modelo} (${c.ano})* no site da Rio Pardo Veículos e gostaria de mais informações.`);
+
+        const card = document.createElement('div');
+        card.className = "bg-zinc-900 border border-zinc-800 hover:border-red-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition shadow-lg group";
+        card.innerHTML = `
+          <div>
+            <div class="relative h-72 sm:h-80 bg-zinc-950 overflow-hidden border-b border-zinc-800 flex items-center justify-center">
+              ${fotos.length ? `<img id="card-img-${uid}" src="${fotos[idxAtual]}" alt="${c.modelo}" onclick="abrirModalGaleria(${uid})" class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
+              <div class="${fotos.length ? 'hidden' : 'flex'} flex-col items-center justify-center p-5 text-center">
+                <i class="fa-solid fa-car text-4xl text-zinc-600 mb-2"></i>
+                <span class="text-xs text-zinc-400">Foto em atualização</span>
+              </div>
+
+              ${temMulti ? `
+                <button type="button" onclick="event.stopPropagation();mudarFotoCard(${uid},-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center shadow transition cursor-pointer">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button type="button" onclick="event.stopPropagation();mudarFotoCard(${uid},1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center shadow transition cursor-pointer">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <span id="card-cnt-${uid}" onclick="abrirModalGaleria(${uid})" class="absolute bottom-9 right-2.5 bg-zinc-950/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15 cursor-pointer">
+                  <i class="fa-regular fa-images mr-1 text-red-400"></i>${idxAtual + 1}/${fotos.length}
+                </span>
+                <div class="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-1">
+                  ${fotos.map((_, i) => `<span id="card-dot-${uid}-${i}" class="h-1.5 rounded-full transition-all ${i === idxAtual ? 'w-4 bg-red-500' : 'w-1.5 bg-white/50'}"></span>`).join('')}
+                </div>
+              ` : ''}
+
+              <span class="absolute top-3 left-3 bg-red-600/95 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">${c.destaque}</span>
+              <span class="absolute top-3 right-3 bg-zinc-950/90 backdrop-blur-sm text-zinc-200 text-xs font-bold px-2.5 py-1 rounded-lg border border-zinc-700 shadow">${c.ano}</span>
+              <span class="absolute bottom-2 left-3 bg-zinc-950/85 backdrop-blur-sm text-zinc-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-md border border-zinc-800">${c.cor} • ${cambioLabel} • ${c.km}</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">${c.modelo}</h3>
+              <p class="text-xs text-zinc-400 mt-1">${c.obs}</p>
+              <div class="mt-4 pt-3 border-t border-zinc-800 flex items-baseline justify-between">
+                <span class="text-xs text-zinc-400">${t.cardVista}</span>
+                <strong class="text-2xl font-black text-white">${precoFmt}</strong>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex gap-2">
+            <a href="https://wa.me/5514996391881?text=${msgWpp}" target="_blank" rel="noopener" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-3 rounded-xl text-center transition flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-sm"></i> ${t.cardInteresse}
+            </a>
+            ${c.preco > 0 ? `<button onclick="selecionarParaSimular(${c.preco})" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold px-3.5 py-3 rounded-xl border border-zinc-700 transition cursor-pointer"><i class="fa-solid fa-calculator"></i></button>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('busca-carro').addEventListener('input', renderEstoque);
+    document.getElementById('filtro-categoria').addEventListener('change', renderEstoque);
+
+    // Lógica do Simulador
+    let mesesSelecionados = 48;
+    function calcularParcela() {
+      const t = traducoes[idiomaAtual];
+      const valor = parseFloat(document.getElementById('sim-valor').value) || 0;
+      const entrada = parseFloat(document.getElementById('sim-entrada').value) || 0;
+      const financiado = Math.max(valor - entrada, 0);
+      const taxa = 0.0189;
+      const parcela = financiado > 0 ? (financiado * taxa) / (1 - Math.pow(1 + taxa, -mesesSelecionados)) : 0;
+      document.getElementById('sim-meses-label').innerText = mesesSelecionados;
+      document.getElementById('sim-resultado').innerText = `R$ ${parcela.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${t.mesLabel}`;
+    }
+
+    function selecionarParaSimular(preco) {
+      document.getElementById('sim-valor').value = preco;
+      document.getElementById('sim-entrada').value = Math.round(preco * 0.25);
+      calcularParcela();
+      document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    selectSim.addEventListener('change', (e) => selecionarParaSimular(parseFloat(e.target.value)));
+    document.getElementById('sim-valor').addEventListener('input', calcularParcela);
+    document.getElementById('sim-entrada').addEventListener('input', calcularParcela);
+
+    document.querySelectorAll('.prazo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.prazo-btn').forEach(b => {
+          b.className = "prazo-btn bg-zinc-900 border border-zinc-700 hover:border-red-500 py-2.5 rounded-xl text-xs font-bold";
+        });
+        btn.className = "prazo-btn bg-red-600 border border-red-500 text-white py-2.5 rounded-xl text-xs font-bold";
+        mesesSelecionados = parseInt(btn.dataset.meses);
+        calcularParcela();
+      });
+    });
+
+    function enviarSimulacaoWhatsApp() {
+      const valor = document.getElementById('sim-valor').value;
+      const entrada = document.getElementById('sim-entrada').value;
+      const res = document.getElementById('sim-resultado').innerText;
+      const msg = encodeURIComponent(`Olá Alemão! Fiz uma simulação no site da Rio Pardo Veículos:\n• Valor do veículo: R$ ${valor}\n• Entrada: R$ ${entrada}\n• Prazo: ${mesesSelecionados}x (estimativa ${res})\nGostaria de verificar a aprovação!`);
+      window.open(`https://wa.me/5514996391881?text=${msg}`, '_blank');
+    }
+
+    function enviarTrocaWhatsApp() {
+      const nome = document.getElementById('troca-nome').value || 'Cliente';
+      const modelo = document.getElementById('troca-modelo').value || 'Não informado';
+      const ano = document.getElementById('troca-ano').value || 'Não informado';
+      const interesse = document.getElementById('troca-interesse').value || 'Estoque da loja';
+      const msg = encodeURIComponent(`Olá Alemão! Sou ${nome} e gostaria de avaliar meu carro na troca:\n• Meu carro: ${modelo} (${ano})\n• Interesse: ${interesse}`);
+      window.open(`https://wa.me/5514996391881?text=${msg}`, '_blank');
+    }
+
+    // Teclas de atalho na galeria e blindagem anti-cópia
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      const modalAberto = !document.getElementById('modal-galeria').classList.contains('hidden');
+      if (modalAberto) {
+        if (e.key === 'Escape') fecharModalGaleria();
+        if (e.key === 'ArrowLeft') navegarModalGaleria(-1);
+        if (e.key === 'ArrowRight') navegarModalGaleria(1);
+      }
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','i','j','c'].includes(e.key)) || (e.ctrlKey && ['u','U','s','S','c','C'].includes(e.key) && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName))) {
+        e.preventDefault();
+      }
+    });
+
+    renderEstoque();
+    calcularParcela();
+  </script>
+</body>
+</html>
