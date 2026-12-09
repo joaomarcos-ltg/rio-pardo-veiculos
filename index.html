@@ -46,14 +46,19 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-zinc-300">
-        <a href="#estoque" class="hover:text-red-400 transition">Estoque</a>
-        <a href="#simulador" class="hover:text-red-400 transition">Simular Financiamento</a>
-        <a href="#troca" class="hover:text-red-400 transition">Avalie seu Usado</a>
-        <a href="#sobre" class="hover:text-red-400 transition">A Loja</a>
-        <a href="#localizacao" class="hover:text-red-400 transition">Como Chegar</a>
-        <a href="alemao.html" class="text-red-400 hover:text-red-300 transition flex items-center gap-1.5"><i class="fa-solid fa-id-card"></i> Cartão Digital</a>
-      </nav>
+      <div class="flex items-center gap-2.5">
+        <!-- Seletor de Idiomas -->
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl p-1 text-[11px] font-bold">
+          <button type="button" onclick="mudarIdioma('pt')" id="lang-pt" class="px-2 py-1 rounded-lg bg-red-600 text-white transition cursor-pointer">PT</button>
+          <button type="button" onclick="mudarIdioma('en')" id="lang-en" class="px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer">EN</button>
+          <button type="button" onclick="mudarIdioma('es')" id="lang-es" class="px-2 py-1 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer">ES</button>
+        </div>
+
+        <a href="https://wa.me/5514996391881?text=Ol%C3%A1%20Alem%C3%A3o!%20Vim%20pelo%20site%20da%20Rio%20Pardo%20Ve%C3%ADculos%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-950/50 flex items-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span id="txt-btn-vendedor">Falar com Vendedor</span>
+        </a>
+      </div>
 
       <div class="flex items-center gap-2.5">
         <a href="https://wa.me/5514996391881?text=Ol%C3%A1%20Alem%C3%A3o!%20Vim%20pelo%20site%20da%20Rio%20Pardo%20Ve%C3%ADculos%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-950/50 flex items-center gap-2 transition">
